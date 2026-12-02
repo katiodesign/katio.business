@@ -68,6 +68,16 @@ export const ModelName = {
   Invoice: 'Invoice',
   InvoiceLine: 'InvoiceLine',
   WorkItem: 'WorkItem',
+  Calendar: 'Calendar',
+  WorkBlock: 'WorkBlock',
+  WorkChecklistItem: 'WorkChecklistItem',
+  WorkAssignment: 'WorkAssignment',
+  WorkCollaboratorPayment: 'WorkCollaboratorPayment',
+  WorkHistory: 'WorkHistory',
+  CalendarPreference: 'CalendarPreference',
+  CalendarUserPreference: 'CalendarUserPreference',
+  WorkAvailability: 'WorkAvailability',
+  CalendarEvent: 'CalendarEvent',
   PaymentMilestone: 'PaymentMilestone',
   Subscription: 'Subscription',
   SubscriptionEvent: 'SubscriptionEvent',
@@ -324,10 +334,130 @@ export const WorkItemScalarFieldEnum = {
   status: 'status',
   value: 'value',
   startedAt: 'startedAt',
-  dueAt: 'dueAt'
+  dueAt: 'dueAt',
+  calendarId: 'calendarId',
+  color: 'color',
+  notesHtml: 'notesHtml',
+  completedAt: 'completedAt',
+  completedById: 'completedById',
+  previousStatus: 'previousStatus'
 } as const
 
 export type WorkItemScalarFieldEnum = (typeof WorkItemScalarFieldEnum)[keyof typeof WorkItemScalarFieldEnum]
+
+
+export const CalendarScalarFieldEnum = {
+  id: 'id',
+  systemKey: 'systemKey',
+  name: 'name',
+  color: 'color',
+  createdAt: 'createdAt'
+} as const
+
+export type CalendarScalarFieldEnum = (typeof CalendarScalarFieldEnum)[keyof typeof CalendarScalarFieldEnum]
+
+
+export const WorkBlockScalarFieldEnum = {
+  id: 'id',
+  workItemId: 'workItemId',
+  startAt: 'startAt',
+  endAt: 'endAt',
+  allDay: 'allDay'
+} as const
+
+export type WorkBlockScalarFieldEnum = (typeof WorkBlockScalarFieldEnum)[keyof typeof WorkBlockScalarFieldEnum]
+
+
+export const WorkChecklistItemScalarFieldEnum = {
+  id: 'id',
+  workItemId: 'workItemId',
+  text: 'text',
+  completed: 'completed',
+  position: 'position'
+} as const
+
+export type WorkChecklistItemScalarFieldEnum = (typeof WorkChecklistItemScalarFieldEnum)[keyof typeof WorkChecklistItemScalarFieldEnum]
+
+
+export const WorkAssignmentScalarFieldEnum = {
+  workItemId: 'workItemId',
+  userId: 'userId'
+} as const
+
+export type WorkAssignmentScalarFieldEnum = (typeof WorkAssignmentScalarFieldEnum)[keyof typeof WorkAssignmentScalarFieldEnum]
+
+
+export const WorkCollaboratorPaymentScalarFieldEnum = {
+  id: 'id',
+  workItemId: 'workItemId',
+  userId: 'userId',
+  amount: 'amount',
+  paidAt: 'paidAt',
+  method: 'method',
+  createdAt: 'createdAt'
+} as const
+
+export type WorkCollaboratorPaymentScalarFieldEnum = (typeof WorkCollaboratorPaymentScalarFieldEnum)[keyof typeof WorkCollaboratorPaymentScalarFieldEnum]
+
+
+export const WorkHistoryScalarFieldEnum = {
+  id: 'id',
+  workItemId: 'workItemId',
+  userId: 'userId',
+  action: 'action',
+  createdAt: 'createdAt'
+} as const
+
+export type WorkHistoryScalarFieldEnum = (typeof WorkHistoryScalarFieldEnum)[keyof typeof WorkHistoryScalarFieldEnum]
+
+
+export const CalendarPreferenceScalarFieldEnum = {
+  userId: 'userId',
+  calendarId: 'calendarId',
+  visible: 'visible'
+} as const
+
+export type CalendarPreferenceScalarFieldEnum = (typeof CalendarPreferenceScalarFieldEnum)[keyof typeof CalendarPreferenceScalarFieldEnum]
+
+
+export const CalendarUserPreferenceScalarFieldEnum = {
+  userId: 'userId',
+  view: 'view',
+  filters: 'filters',
+  showCompleted: 'showCompleted',
+  sidebarCollapsed: 'sidebarCollapsed'
+} as const
+
+export type CalendarUserPreferenceScalarFieldEnum = (typeof CalendarUserPreferenceScalarFieldEnum)[keyof typeof CalendarUserPreferenceScalarFieldEnum]
+
+
+export const WorkAvailabilityScalarFieldEnum = {
+  userId: 'userId',
+  weekly: 'weekly',
+  exceptions: 'exceptions'
+} as const
+
+export type WorkAvailabilityScalarFieldEnum = (typeof WorkAvailabilityScalarFieldEnum)[keyof typeof WorkAvailabilityScalarFieldEnum]
+
+
+export const CalendarEventScalarFieldEnum = {
+  id: 'id',
+  calendarId: 'calendarId',
+  title: 'title',
+  description: 'description',
+  kind: 'kind',
+  startAt: 'startAt',
+  endAt: 'endAt',
+  allDay: 'allDay',
+  color: 'color',
+  clientId: 'clientId',
+  location: 'location',
+  meetingUrl: 'meetingUrl',
+  recurrence: 'recurrence',
+  createdAt: 'createdAt'
+} as const
+
+export type CalendarEventScalarFieldEnum = (typeof CalendarEventScalarFieldEnum)[keyof typeof CalendarEventScalarFieldEnum]
 
 
 export const PaymentMilestoneScalarFieldEnum = {

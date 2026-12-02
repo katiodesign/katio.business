@@ -45,6 +45,12 @@ export type WorkItemMinAggregateOutputType = {
   value: runtime.Decimal | null
   startedAt: Date | null
   dueAt: Date | null
+  calendarId: string | null
+  color: string | null
+  notesHtml: string | null
+  completedAt: Date | null
+  completedById: string | null
+  previousStatus: $Enums.WorkStatus | null
 }
 
 export type WorkItemMaxAggregateOutputType = {
@@ -58,6 +64,12 @@ export type WorkItemMaxAggregateOutputType = {
   value: runtime.Decimal | null
   startedAt: Date | null
   dueAt: Date | null
+  calendarId: string | null
+  color: string | null
+  notesHtml: string | null
+  completedAt: Date | null
+  completedById: string | null
+  previousStatus: $Enums.WorkStatus | null
 }
 
 export type WorkItemCountAggregateOutputType = {
@@ -71,6 +83,12 @@ export type WorkItemCountAggregateOutputType = {
   value: number
   startedAt: number
   dueAt: number
+  calendarId: number
+  color: number
+  notesHtml: number
+  completedAt: number
+  completedById: number
+  previousStatus: number
   _all: number
 }
 
@@ -94,6 +112,12 @@ export type WorkItemMinAggregateInputType = {
   value?: true
   startedAt?: true
   dueAt?: true
+  calendarId?: true
+  color?: true
+  notesHtml?: true
+  completedAt?: true
+  completedById?: true
+  previousStatus?: true
 }
 
 export type WorkItemMaxAggregateInputType = {
@@ -107,6 +131,12 @@ export type WorkItemMaxAggregateInputType = {
   value?: true
   startedAt?: true
   dueAt?: true
+  calendarId?: true
+  color?: true
+  notesHtml?: true
+  completedAt?: true
+  completedById?: true
+  previousStatus?: true
 }
 
 export type WorkItemCountAggregateInputType = {
@@ -120,6 +150,12 @@ export type WorkItemCountAggregateInputType = {
   value?: true
   startedAt?: true
   dueAt?: true
+  calendarId?: true
+  color?: true
+  notesHtml?: true
+  completedAt?: true
+  completedById?: true
+  previousStatus?: true
   _all?: true
 }
 
@@ -220,6 +256,12 @@ export type WorkItemGroupByOutputType = {
   value: runtime.Decimal
   startedAt: Date
   dueAt: Date | null
+  calendarId: string | null
+  color: string | null
+  notesHtml: string
+  completedAt: Date | null
+  completedById: string | null
+  previousStatus: $Enums.WorkStatus | null
   _count: WorkItemCountAggregateOutputType | null
   _avg: WorkItemAvgAggregateOutputType | null
   _sum: WorkItemSumAggregateOutputType | null
@@ -256,8 +298,21 @@ export type WorkItemWhereInput = {
   value?: Prisma.DecimalFilter<"WorkItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFilter<"WorkItem"> | Date | string
   dueAt?: Prisma.DateTimeNullableFilter<"WorkItem"> | Date | string | null
+  calendarId?: Prisma.StringNullableFilter<"WorkItem"> | string | null
+  color?: Prisma.StringNullableFilter<"WorkItem"> | string | null
+  notesHtml?: Prisma.StringFilter<"WorkItem"> | string
+  completedAt?: Prisma.DateTimeNullableFilter<"WorkItem"> | Date | string | null
+  completedById?: Prisma.StringNullableFilter<"WorkItem"> | string | null
+  previousStatus?: Prisma.EnumWorkStatusNullableFilter<"WorkItem"> | $Enums.WorkStatus | null
   client?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
   milestones?: Prisma.PaymentMilestoneListRelationFilter
+  calendar?: Prisma.XOR<Prisma.CalendarNullableScalarRelationFilter, Prisma.CalendarWhereInput> | null
+  completedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  blocks?: Prisma.WorkBlockListRelationFilter
+  checklist?: Prisma.WorkChecklistItemListRelationFilter
+  assignments?: Prisma.WorkAssignmentListRelationFilter
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentListRelationFilter
+  history?: Prisma.WorkHistoryListRelationFilter
 }
 
 export type WorkItemOrderByWithRelationInput = {
@@ -271,8 +326,21 @@ export type WorkItemOrderByWithRelationInput = {
   value?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   dueAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  calendarId?: Prisma.SortOrderInput | Prisma.SortOrder
+  color?: Prisma.SortOrderInput | Prisma.SortOrder
+  notesHtml?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  previousStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   client?: Prisma.ClientOrderByWithRelationInput
   milestones?: Prisma.PaymentMilestoneOrderByRelationAggregateInput
+  calendar?: Prisma.CalendarOrderByWithRelationInput
+  completedBy?: Prisma.UserOrderByWithRelationInput
+  blocks?: Prisma.WorkBlockOrderByRelationAggregateInput
+  checklist?: Prisma.WorkChecklistItemOrderByRelationAggregateInput
+  assignments?: Prisma.WorkAssignmentOrderByRelationAggregateInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentOrderByRelationAggregateInput
+  history?: Prisma.WorkHistoryOrderByRelationAggregateInput
 }
 
 export type WorkItemWhereUniqueInput = Prisma.AtLeast<{
@@ -289,8 +357,21 @@ export type WorkItemWhereUniqueInput = Prisma.AtLeast<{
   value?: Prisma.DecimalFilter<"WorkItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFilter<"WorkItem"> | Date | string
   dueAt?: Prisma.DateTimeNullableFilter<"WorkItem"> | Date | string | null
+  calendarId?: Prisma.StringNullableFilter<"WorkItem"> | string | null
+  color?: Prisma.StringNullableFilter<"WorkItem"> | string | null
+  notesHtml?: Prisma.StringFilter<"WorkItem"> | string
+  completedAt?: Prisma.DateTimeNullableFilter<"WorkItem"> | Date | string | null
+  completedById?: Prisma.StringNullableFilter<"WorkItem"> | string | null
+  previousStatus?: Prisma.EnumWorkStatusNullableFilter<"WorkItem"> | $Enums.WorkStatus | null
   client?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
   milestones?: Prisma.PaymentMilestoneListRelationFilter
+  calendar?: Prisma.XOR<Prisma.CalendarNullableScalarRelationFilter, Prisma.CalendarWhereInput> | null
+  completedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
+  blocks?: Prisma.WorkBlockListRelationFilter
+  checklist?: Prisma.WorkChecklistItemListRelationFilter
+  assignments?: Prisma.WorkAssignmentListRelationFilter
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentListRelationFilter
+  history?: Prisma.WorkHistoryListRelationFilter
 }, "id" | "sourceLineId">
 
 export type WorkItemOrderByWithAggregationInput = {
@@ -304,6 +385,12 @@ export type WorkItemOrderByWithAggregationInput = {
   value?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   dueAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  calendarId?: Prisma.SortOrderInput | Prisma.SortOrder
+  color?: Prisma.SortOrderInput | Prisma.SortOrder
+  notesHtml?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  completedById?: Prisma.SortOrderInput | Prisma.SortOrder
+  previousStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.WorkItemCountOrderByAggregateInput
   _avg?: Prisma.WorkItemAvgOrderByAggregateInput
   _max?: Prisma.WorkItemMaxOrderByAggregateInput
@@ -325,6 +412,12 @@ export type WorkItemScalarWhereWithAggregatesInput = {
   value?: Prisma.DecimalWithAggregatesFilter<"WorkItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeWithAggregatesFilter<"WorkItem"> | Date | string
   dueAt?: Prisma.DateTimeNullableWithAggregatesFilter<"WorkItem"> | Date | string | null
+  calendarId?: Prisma.StringNullableWithAggregatesFilter<"WorkItem"> | string | null
+  color?: Prisma.StringNullableWithAggregatesFilter<"WorkItem"> | string | null
+  notesHtml?: Prisma.StringWithAggregatesFilter<"WorkItem"> | string
+  completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"WorkItem"> | Date | string | null
+  completedById?: Prisma.StringNullableWithAggregatesFilter<"WorkItem"> | string | null
+  previousStatus?: Prisma.EnumWorkStatusNullableWithAggregatesFilter<"WorkItem"> | $Enums.WorkStatus | null
 }
 
 export type WorkItemCreateInput = {
@@ -337,8 +430,19 @@ export type WorkItemCreateInput = {
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Date | string
   dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
   client?: Prisma.ClientCreateNestedOneWithoutWorkItemsInput
   milestones?: Prisma.PaymentMilestoneCreateNestedManyWithoutWorkItemInput
+  calendar?: Prisma.CalendarCreateNestedOneWithoutWorksInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedWorksInput
+  blocks?: Prisma.WorkBlockCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryCreateNestedManyWithoutWorkItemInput
 }
 
 export type WorkItemUncheckedCreateInput = {
@@ -352,7 +456,18 @@ export type WorkItemUncheckedCreateInput = {
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Date | string
   dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
   milestones?: Prisma.PaymentMilestoneUncheckedCreateNestedManyWithoutWorkItemInput
+  blocks?: Prisma.WorkBlockUncheckedCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemUncheckedCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutWorkItemInput
 }
 
 export type WorkItemUpdateInput = {
@@ -365,8 +480,19 @@ export type WorkItemUpdateInput = {
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
   client?: Prisma.ClientUpdateOneWithoutWorkItemsNestedInput
   milestones?: Prisma.PaymentMilestoneUpdateManyWithoutWorkItemNestedInput
+  calendar?: Prisma.CalendarUpdateOneWithoutWorksNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedWorksNestedInput
+  blocks?: Prisma.WorkBlockUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUpdateManyWithoutWorkItemNestedInput
 }
 
 export type WorkItemUncheckedUpdateInput = {
@@ -380,7 +506,18 @@ export type WorkItemUncheckedUpdateInput = {
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
   milestones?: Prisma.PaymentMilestoneUncheckedUpdateManyWithoutWorkItemNestedInput
+  blocks?: Prisma.WorkBlockUncheckedUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUncheckedUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUncheckedUpdateManyWithoutWorkItemNestedInput
 }
 
 export type WorkItemCreateManyInput = {
@@ -394,6 +531,12 @@ export type WorkItemCreateManyInput = {
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Date | string
   dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
 }
 
 export type WorkItemUpdateManyMutationInput = {
@@ -406,6 +549,10 @@ export type WorkItemUpdateManyMutationInput = {
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
 }
 
 export type WorkItemUncheckedUpdateManyInput = {
@@ -419,6 +566,12 @@ export type WorkItemUncheckedUpdateManyInput = {
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
 }
 
 export type WorkItemListRelationFilter = {
@@ -442,6 +595,12 @@ export type WorkItemCountOrderByAggregateInput = {
   value?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   dueAt?: Prisma.SortOrder
+  calendarId?: Prisma.SortOrder
+  color?: Prisma.SortOrder
+  notesHtml?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  completedById?: Prisma.SortOrder
+  previousStatus?: Prisma.SortOrder
 }
 
 export type WorkItemAvgOrderByAggregateInput = {
@@ -459,6 +618,12 @@ export type WorkItemMaxOrderByAggregateInput = {
   value?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   dueAt?: Prisma.SortOrder
+  calendarId?: Prisma.SortOrder
+  color?: Prisma.SortOrder
+  notesHtml?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  completedById?: Prisma.SortOrder
+  previousStatus?: Prisma.SortOrder
 }
 
 export type WorkItemMinOrderByAggregateInput = {
@@ -472,6 +637,12 @@ export type WorkItemMinOrderByAggregateInput = {
   value?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   dueAt?: Prisma.SortOrder
+  calendarId?: Prisma.SortOrder
+  color?: Prisma.SortOrder
+  notesHtml?: Prisma.SortOrder
+  completedAt?: Prisma.SortOrder
+  completedById?: Prisma.SortOrder
+  previousStatus?: Prisma.SortOrder
 }
 
 export type WorkItemSumOrderByAggregateInput = {
@@ -481,6 +652,48 @@ export type WorkItemSumOrderByAggregateInput = {
 export type WorkItemScalarRelationFilter = {
   is?: Prisma.WorkItemWhereInput
   isNot?: Prisma.WorkItemWhereInput
+}
+
+export type WorkItemCreateNestedManyWithoutCompletedByInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutCompletedByInput, Prisma.WorkItemUncheckedCreateWithoutCompletedByInput> | Prisma.WorkItemCreateWithoutCompletedByInput[] | Prisma.WorkItemUncheckedCreateWithoutCompletedByInput[]
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutCompletedByInput | Prisma.WorkItemCreateOrConnectWithoutCompletedByInput[]
+  createMany?: Prisma.WorkItemCreateManyCompletedByInputEnvelope
+  connect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+}
+
+export type WorkItemUncheckedCreateNestedManyWithoutCompletedByInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutCompletedByInput, Prisma.WorkItemUncheckedCreateWithoutCompletedByInput> | Prisma.WorkItemCreateWithoutCompletedByInput[] | Prisma.WorkItemUncheckedCreateWithoutCompletedByInput[]
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutCompletedByInput | Prisma.WorkItemCreateOrConnectWithoutCompletedByInput[]
+  createMany?: Prisma.WorkItemCreateManyCompletedByInputEnvelope
+  connect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+}
+
+export type WorkItemUpdateManyWithoutCompletedByNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutCompletedByInput, Prisma.WorkItemUncheckedCreateWithoutCompletedByInput> | Prisma.WorkItemCreateWithoutCompletedByInput[] | Prisma.WorkItemUncheckedCreateWithoutCompletedByInput[]
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutCompletedByInput | Prisma.WorkItemCreateOrConnectWithoutCompletedByInput[]
+  upsert?: Prisma.WorkItemUpsertWithWhereUniqueWithoutCompletedByInput | Prisma.WorkItemUpsertWithWhereUniqueWithoutCompletedByInput[]
+  createMany?: Prisma.WorkItemCreateManyCompletedByInputEnvelope
+  set?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  disconnect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  delete?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  connect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  update?: Prisma.WorkItemUpdateWithWhereUniqueWithoutCompletedByInput | Prisma.WorkItemUpdateWithWhereUniqueWithoutCompletedByInput[]
+  updateMany?: Prisma.WorkItemUpdateManyWithWhereWithoutCompletedByInput | Prisma.WorkItemUpdateManyWithWhereWithoutCompletedByInput[]
+  deleteMany?: Prisma.WorkItemScalarWhereInput | Prisma.WorkItemScalarWhereInput[]
+}
+
+export type WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutCompletedByInput, Prisma.WorkItemUncheckedCreateWithoutCompletedByInput> | Prisma.WorkItemCreateWithoutCompletedByInput[] | Prisma.WorkItemUncheckedCreateWithoutCompletedByInput[]
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutCompletedByInput | Prisma.WorkItemCreateOrConnectWithoutCompletedByInput[]
+  upsert?: Prisma.WorkItemUpsertWithWhereUniqueWithoutCompletedByInput | Prisma.WorkItemUpsertWithWhereUniqueWithoutCompletedByInput[]
+  createMany?: Prisma.WorkItemCreateManyCompletedByInputEnvelope
+  set?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  disconnect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  delete?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  connect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  update?: Prisma.WorkItemUpdateWithWhereUniqueWithoutCompletedByInput | Prisma.WorkItemUpdateWithWhereUniqueWithoutCompletedByInput[]
+  updateMany?: Prisma.WorkItemUpdateManyWithWhereWithoutCompletedByInput | Prisma.WorkItemUpdateManyWithWhereWithoutCompletedByInput[]
+  deleteMany?: Prisma.WorkItemScalarWhereInput | Prisma.WorkItemScalarWhereInput[]
 }
 
 export type WorkItemCreateNestedManyWithoutClientInput = {
@@ -529,6 +742,122 @@ export type EnumWorkStatusFieldUpdateOperationsInput = {
   set?: $Enums.WorkStatus
 }
 
+export type NullableEnumWorkStatusFieldUpdateOperationsInput = {
+  set?: $Enums.WorkStatus | null
+}
+
+export type WorkItemCreateNestedManyWithoutCalendarInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutCalendarInput, Prisma.WorkItemUncheckedCreateWithoutCalendarInput> | Prisma.WorkItemCreateWithoutCalendarInput[] | Prisma.WorkItemUncheckedCreateWithoutCalendarInput[]
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutCalendarInput | Prisma.WorkItemCreateOrConnectWithoutCalendarInput[]
+  createMany?: Prisma.WorkItemCreateManyCalendarInputEnvelope
+  connect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+}
+
+export type WorkItemUncheckedCreateNestedManyWithoutCalendarInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutCalendarInput, Prisma.WorkItemUncheckedCreateWithoutCalendarInput> | Prisma.WorkItemCreateWithoutCalendarInput[] | Prisma.WorkItemUncheckedCreateWithoutCalendarInput[]
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutCalendarInput | Prisma.WorkItemCreateOrConnectWithoutCalendarInput[]
+  createMany?: Prisma.WorkItemCreateManyCalendarInputEnvelope
+  connect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+}
+
+export type WorkItemUpdateManyWithoutCalendarNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutCalendarInput, Prisma.WorkItemUncheckedCreateWithoutCalendarInput> | Prisma.WorkItemCreateWithoutCalendarInput[] | Prisma.WorkItemUncheckedCreateWithoutCalendarInput[]
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutCalendarInput | Prisma.WorkItemCreateOrConnectWithoutCalendarInput[]
+  upsert?: Prisma.WorkItemUpsertWithWhereUniqueWithoutCalendarInput | Prisma.WorkItemUpsertWithWhereUniqueWithoutCalendarInput[]
+  createMany?: Prisma.WorkItemCreateManyCalendarInputEnvelope
+  set?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  disconnect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  delete?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  connect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  update?: Prisma.WorkItemUpdateWithWhereUniqueWithoutCalendarInput | Prisma.WorkItemUpdateWithWhereUniqueWithoutCalendarInput[]
+  updateMany?: Prisma.WorkItemUpdateManyWithWhereWithoutCalendarInput | Prisma.WorkItemUpdateManyWithWhereWithoutCalendarInput[]
+  deleteMany?: Prisma.WorkItemScalarWhereInput | Prisma.WorkItemScalarWhereInput[]
+}
+
+export type WorkItemUncheckedUpdateManyWithoutCalendarNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutCalendarInput, Prisma.WorkItemUncheckedCreateWithoutCalendarInput> | Prisma.WorkItemCreateWithoutCalendarInput[] | Prisma.WorkItemUncheckedCreateWithoutCalendarInput[]
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutCalendarInput | Prisma.WorkItemCreateOrConnectWithoutCalendarInput[]
+  upsert?: Prisma.WorkItemUpsertWithWhereUniqueWithoutCalendarInput | Prisma.WorkItemUpsertWithWhereUniqueWithoutCalendarInput[]
+  createMany?: Prisma.WorkItemCreateManyCalendarInputEnvelope
+  set?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  disconnect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  delete?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  connect?: Prisma.WorkItemWhereUniqueInput | Prisma.WorkItemWhereUniqueInput[]
+  update?: Prisma.WorkItemUpdateWithWhereUniqueWithoutCalendarInput | Prisma.WorkItemUpdateWithWhereUniqueWithoutCalendarInput[]
+  updateMany?: Prisma.WorkItemUpdateManyWithWhereWithoutCalendarInput | Prisma.WorkItemUpdateManyWithWhereWithoutCalendarInput[]
+  deleteMany?: Prisma.WorkItemScalarWhereInput | Prisma.WorkItemScalarWhereInput[]
+}
+
+export type WorkItemCreateNestedOneWithoutBlocksInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutBlocksInput, Prisma.WorkItemUncheckedCreateWithoutBlocksInput>
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutBlocksInput
+  connect?: Prisma.WorkItemWhereUniqueInput
+}
+
+export type WorkItemUpdateOneRequiredWithoutBlocksNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutBlocksInput, Prisma.WorkItemUncheckedCreateWithoutBlocksInput>
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutBlocksInput
+  upsert?: Prisma.WorkItemUpsertWithoutBlocksInput
+  connect?: Prisma.WorkItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkItemUpdateToOneWithWhereWithoutBlocksInput, Prisma.WorkItemUpdateWithoutBlocksInput>, Prisma.WorkItemUncheckedUpdateWithoutBlocksInput>
+}
+
+export type WorkItemCreateNestedOneWithoutChecklistInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutChecklistInput, Prisma.WorkItemUncheckedCreateWithoutChecklistInput>
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutChecklistInput
+  connect?: Prisma.WorkItemWhereUniqueInput
+}
+
+export type WorkItemUpdateOneRequiredWithoutChecklistNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutChecklistInput, Prisma.WorkItemUncheckedCreateWithoutChecklistInput>
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutChecklistInput
+  upsert?: Prisma.WorkItemUpsertWithoutChecklistInput
+  connect?: Prisma.WorkItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkItemUpdateToOneWithWhereWithoutChecklistInput, Prisma.WorkItemUpdateWithoutChecklistInput>, Prisma.WorkItemUncheckedUpdateWithoutChecklistInput>
+}
+
+export type WorkItemCreateNestedOneWithoutAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutAssignmentsInput, Prisma.WorkItemUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutAssignmentsInput
+  connect?: Prisma.WorkItemWhereUniqueInput
+}
+
+export type WorkItemUpdateOneRequiredWithoutAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutAssignmentsInput, Prisma.WorkItemUncheckedCreateWithoutAssignmentsInput>
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutAssignmentsInput
+  upsert?: Prisma.WorkItemUpsertWithoutAssignmentsInput
+  connect?: Prisma.WorkItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkItemUpdateToOneWithWhereWithoutAssignmentsInput, Prisma.WorkItemUpdateWithoutAssignmentsInput>, Prisma.WorkItemUncheckedUpdateWithoutAssignmentsInput>
+}
+
+export type WorkItemCreateNestedOneWithoutCollaboratorPaymentsInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutCollaboratorPaymentsInput, Prisma.WorkItemUncheckedCreateWithoutCollaboratorPaymentsInput>
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutCollaboratorPaymentsInput
+  connect?: Prisma.WorkItemWhereUniqueInput
+}
+
+export type WorkItemUpdateOneRequiredWithoutCollaboratorPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutCollaboratorPaymentsInput, Prisma.WorkItemUncheckedCreateWithoutCollaboratorPaymentsInput>
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutCollaboratorPaymentsInput
+  upsert?: Prisma.WorkItemUpsertWithoutCollaboratorPaymentsInput
+  connect?: Prisma.WorkItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkItemUpdateToOneWithWhereWithoutCollaboratorPaymentsInput, Prisma.WorkItemUpdateWithoutCollaboratorPaymentsInput>, Prisma.WorkItemUncheckedUpdateWithoutCollaboratorPaymentsInput>
+}
+
+export type WorkItemCreateNestedOneWithoutHistoryInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutHistoryInput, Prisma.WorkItemUncheckedCreateWithoutHistoryInput>
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutHistoryInput
+  connect?: Prisma.WorkItemWhereUniqueInput
+}
+
+export type WorkItemUpdateOneRequiredWithoutHistoryNestedInput = {
+  create?: Prisma.XOR<Prisma.WorkItemCreateWithoutHistoryInput, Prisma.WorkItemUncheckedCreateWithoutHistoryInput>
+  connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutHistoryInput
+  upsert?: Prisma.WorkItemUpsertWithoutHistoryInput
+  connect?: Prisma.WorkItemWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.WorkItemUpdateToOneWithWhereWithoutHistoryInput, Prisma.WorkItemUpdateWithoutHistoryInput>, Prisma.WorkItemUncheckedUpdateWithoutHistoryInput>
+}
+
 export type WorkItemCreateNestedOneWithoutMilestonesInput = {
   create?: Prisma.XOR<Prisma.WorkItemCreateWithoutMilestonesInput, Prisma.WorkItemUncheckedCreateWithoutMilestonesInput>
   connectOrCreate?: Prisma.WorkItemCreateOrConnectWithoutMilestonesInput
@@ -543,6 +872,102 @@ export type WorkItemUpdateOneRequiredWithoutMilestonesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkItemUpdateToOneWithWhereWithoutMilestonesInput, Prisma.WorkItemUpdateWithoutMilestonesInput>, Prisma.WorkItemUncheckedUpdateWithoutMilestonesInput>
 }
 
+export type WorkItemCreateWithoutCompletedByInput = {
+  id?: string
+  sourceLineId: string
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
+  client?: Prisma.ClientCreateNestedOneWithoutWorkItemsInput
+  milestones?: Prisma.PaymentMilestoneCreateNestedManyWithoutWorkItemInput
+  calendar?: Prisma.CalendarCreateNestedOneWithoutWorksInput
+  blocks?: Prisma.WorkBlockCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemUncheckedCreateWithoutCompletedByInput = {
+  id?: string
+  sourceLineId: string
+  clientId?: string | null
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedCreateNestedManyWithoutWorkItemInput
+  blocks?: Prisma.WorkBlockUncheckedCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemUncheckedCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemCreateOrConnectWithoutCompletedByInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutCompletedByInput, Prisma.WorkItemUncheckedCreateWithoutCompletedByInput>
+}
+
+export type WorkItemCreateManyCompletedByInputEnvelope = {
+  data: Prisma.WorkItemCreateManyCompletedByInput | Prisma.WorkItemCreateManyCompletedByInput[]
+  skipDuplicates?: boolean
+}
+
+export type WorkItemUpsertWithWhereUniqueWithoutCompletedByInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  update: Prisma.XOR<Prisma.WorkItemUpdateWithoutCompletedByInput, Prisma.WorkItemUncheckedUpdateWithoutCompletedByInput>
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutCompletedByInput, Prisma.WorkItemUncheckedCreateWithoutCompletedByInput>
+}
+
+export type WorkItemUpdateWithWhereUniqueWithoutCompletedByInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  data: Prisma.XOR<Prisma.WorkItemUpdateWithoutCompletedByInput, Prisma.WorkItemUncheckedUpdateWithoutCompletedByInput>
+}
+
+export type WorkItemUpdateManyWithWhereWithoutCompletedByInput = {
+  where: Prisma.WorkItemScalarWhereInput
+  data: Prisma.XOR<Prisma.WorkItemUpdateManyMutationInput, Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByInput>
+}
+
+export type WorkItemScalarWhereInput = {
+  AND?: Prisma.WorkItemScalarWhereInput | Prisma.WorkItemScalarWhereInput[]
+  OR?: Prisma.WorkItemScalarWhereInput[]
+  NOT?: Prisma.WorkItemScalarWhereInput | Prisma.WorkItemScalarWhereInput[]
+  id?: Prisma.StringFilter<"WorkItem"> | string
+  sourceLineId?: Prisma.StringFilter<"WorkItem"> | string
+  clientId?: Prisma.StringNullableFilter<"WorkItem"> | string | null
+  customerName?: Prisma.StringFilter<"WorkItem"> | string
+  name?: Prisma.StringFilter<"WorkItem"> | string
+  description?: Prisma.StringFilter<"WorkItem"> | string
+  status?: Prisma.EnumWorkStatusFilter<"WorkItem"> | $Enums.WorkStatus
+  value?: Prisma.DecimalFilter<"WorkItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFilter<"WorkItem"> | Date | string
+  dueAt?: Prisma.DateTimeNullableFilter<"WorkItem"> | Date | string | null
+  calendarId?: Prisma.StringNullableFilter<"WorkItem"> | string | null
+  color?: Prisma.StringNullableFilter<"WorkItem"> | string | null
+  notesHtml?: Prisma.StringFilter<"WorkItem"> | string
+  completedAt?: Prisma.DateTimeNullableFilter<"WorkItem"> | Date | string | null
+  completedById?: Prisma.StringNullableFilter<"WorkItem"> | string | null
+  previousStatus?: Prisma.EnumWorkStatusNullableFilter<"WorkItem"> | $Enums.WorkStatus | null
+}
+
 export type WorkItemCreateWithoutClientInput = {
   id?: string
   sourceLineId: string
@@ -553,7 +978,18 @@ export type WorkItemCreateWithoutClientInput = {
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Date | string
   dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
   milestones?: Prisma.PaymentMilestoneCreateNestedManyWithoutWorkItemInput
+  calendar?: Prisma.CalendarCreateNestedOneWithoutWorksInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedWorksInput
+  blocks?: Prisma.WorkBlockCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryCreateNestedManyWithoutWorkItemInput
 }
 
 export type WorkItemUncheckedCreateWithoutClientInput = {
@@ -566,7 +1002,18 @@ export type WorkItemUncheckedCreateWithoutClientInput = {
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Date | string
   dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
   milestones?: Prisma.PaymentMilestoneUncheckedCreateNestedManyWithoutWorkItemInput
+  blocks?: Prisma.WorkBlockUncheckedCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemUncheckedCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutWorkItemInput
 }
 
 export type WorkItemCreateOrConnectWithoutClientInput = {
@@ -595,20 +1042,638 @@ export type WorkItemUpdateManyWithWhereWithoutClientInput = {
   data: Prisma.XOR<Prisma.WorkItemUpdateManyMutationInput, Prisma.WorkItemUncheckedUpdateManyWithoutClientInput>
 }
 
-export type WorkItemScalarWhereInput = {
-  AND?: Prisma.WorkItemScalarWhereInput | Prisma.WorkItemScalarWhereInput[]
-  OR?: Prisma.WorkItemScalarWhereInput[]
-  NOT?: Prisma.WorkItemScalarWhereInput | Prisma.WorkItemScalarWhereInput[]
-  id?: Prisma.StringFilter<"WorkItem"> | string
-  sourceLineId?: Prisma.StringFilter<"WorkItem"> | string
-  clientId?: Prisma.StringNullableFilter<"WorkItem"> | string | null
-  customerName?: Prisma.StringFilter<"WorkItem"> | string
-  name?: Prisma.StringFilter<"WorkItem"> | string
-  description?: Prisma.StringFilter<"WorkItem"> | string
-  status?: Prisma.EnumWorkStatusFilter<"WorkItem"> | $Enums.WorkStatus
-  value?: Prisma.DecimalFilter<"WorkItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  startedAt?: Prisma.DateTimeFilter<"WorkItem"> | Date | string
-  dueAt?: Prisma.DateTimeNullableFilter<"WorkItem"> | Date | string | null
+export type WorkItemCreateWithoutCalendarInput = {
+  id?: string
+  sourceLineId: string
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
+  client?: Prisma.ClientCreateNestedOneWithoutWorkItemsInput
+  milestones?: Prisma.PaymentMilestoneCreateNestedManyWithoutWorkItemInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedWorksInput
+  blocks?: Prisma.WorkBlockCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemUncheckedCreateWithoutCalendarInput = {
+  id?: string
+  sourceLineId: string
+  clientId?: string | null
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedCreateNestedManyWithoutWorkItemInput
+  blocks?: Prisma.WorkBlockUncheckedCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemUncheckedCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemCreateOrConnectWithoutCalendarInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutCalendarInput, Prisma.WorkItemUncheckedCreateWithoutCalendarInput>
+}
+
+export type WorkItemCreateManyCalendarInputEnvelope = {
+  data: Prisma.WorkItemCreateManyCalendarInput | Prisma.WorkItemCreateManyCalendarInput[]
+  skipDuplicates?: boolean
+}
+
+export type WorkItemUpsertWithWhereUniqueWithoutCalendarInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  update: Prisma.XOR<Prisma.WorkItemUpdateWithoutCalendarInput, Prisma.WorkItemUncheckedUpdateWithoutCalendarInput>
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutCalendarInput, Prisma.WorkItemUncheckedCreateWithoutCalendarInput>
+}
+
+export type WorkItemUpdateWithWhereUniqueWithoutCalendarInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  data: Prisma.XOR<Prisma.WorkItemUpdateWithoutCalendarInput, Prisma.WorkItemUncheckedUpdateWithoutCalendarInput>
+}
+
+export type WorkItemUpdateManyWithWhereWithoutCalendarInput = {
+  where: Prisma.WorkItemScalarWhereInput
+  data: Prisma.XOR<Prisma.WorkItemUpdateManyMutationInput, Prisma.WorkItemUncheckedUpdateManyWithoutCalendarInput>
+}
+
+export type WorkItemCreateWithoutBlocksInput = {
+  id?: string
+  sourceLineId: string
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
+  client?: Prisma.ClientCreateNestedOneWithoutWorkItemsInput
+  milestones?: Prisma.PaymentMilestoneCreateNestedManyWithoutWorkItemInput
+  calendar?: Prisma.CalendarCreateNestedOneWithoutWorksInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedWorksInput
+  checklist?: Prisma.WorkChecklistItemCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemUncheckedCreateWithoutBlocksInput = {
+  id?: string
+  sourceLineId: string
+  clientId?: string | null
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemUncheckedCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemCreateOrConnectWithoutBlocksInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutBlocksInput, Prisma.WorkItemUncheckedCreateWithoutBlocksInput>
+}
+
+export type WorkItemUpsertWithoutBlocksInput = {
+  update: Prisma.XOR<Prisma.WorkItemUpdateWithoutBlocksInput, Prisma.WorkItemUncheckedUpdateWithoutBlocksInput>
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutBlocksInput, Prisma.WorkItemUncheckedCreateWithoutBlocksInput>
+  where?: Prisma.WorkItemWhereInput
+}
+
+export type WorkItemUpdateToOneWithWhereWithoutBlocksInput = {
+  where?: Prisma.WorkItemWhereInput
+  data: Prisma.XOR<Prisma.WorkItemUpdateWithoutBlocksInput, Prisma.WorkItemUncheckedUpdateWithoutBlocksInput>
+}
+
+export type WorkItemUpdateWithoutBlocksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  client?: Prisma.ClientUpdateOneWithoutWorkItemsNestedInput
+  milestones?: Prisma.PaymentMilestoneUpdateManyWithoutWorkItemNestedInput
+  calendar?: Prisma.CalendarUpdateOneWithoutWorksNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedWorksNestedInput
+  checklist?: Prisma.WorkChecklistItemUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemUncheckedUpdateWithoutBlocksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUncheckedUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUncheckedUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemCreateWithoutChecklistInput = {
+  id?: string
+  sourceLineId: string
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
+  client?: Prisma.ClientCreateNestedOneWithoutWorkItemsInput
+  milestones?: Prisma.PaymentMilestoneCreateNestedManyWithoutWorkItemInput
+  calendar?: Prisma.CalendarCreateNestedOneWithoutWorksInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedWorksInput
+  blocks?: Prisma.WorkBlockCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemUncheckedCreateWithoutChecklistInput = {
+  id?: string
+  sourceLineId: string
+  clientId?: string | null
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedCreateNestedManyWithoutWorkItemInput
+  blocks?: Prisma.WorkBlockUncheckedCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemCreateOrConnectWithoutChecklistInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutChecklistInput, Prisma.WorkItemUncheckedCreateWithoutChecklistInput>
+}
+
+export type WorkItemUpsertWithoutChecklistInput = {
+  update: Prisma.XOR<Prisma.WorkItemUpdateWithoutChecklistInput, Prisma.WorkItemUncheckedUpdateWithoutChecklistInput>
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutChecklistInput, Prisma.WorkItemUncheckedCreateWithoutChecklistInput>
+  where?: Prisma.WorkItemWhereInput
+}
+
+export type WorkItemUpdateToOneWithWhereWithoutChecklistInput = {
+  where?: Prisma.WorkItemWhereInput
+  data: Prisma.XOR<Prisma.WorkItemUpdateWithoutChecklistInput, Prisma.WorkItemUncheckedUpdateWithoutChecklistInput>
+}
+
+export type WorkItemUpdateWithoutChecklistInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  client?: Prisma.ClientUpdateOneWithoutWorkItemsNestedInput
+  milestones?: Prisma.PaymentMilestoneUpdateManyWithoutWorkItemNestedInput
+  calendar?: Prisma.CalendarUpdateOneWithoutWorksNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedWorksNestedInput
+  blocks?: Prisma.WorkBlockUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemUncheckedUpdateWithoutChecklistInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedUpdateManyWithoutWorkItemNestedInput
+  blocks?: Prisma.WorkBlockUncheckedUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUncheckedUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemCreateWithoutAssignmentsInput = {
+  id?: string
+  sourceLineId: string
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
+  client?: Prisma.ClientCreateNestedOneWithoutWorkItemsInput
+  milestones?: Prisma.PaymentMilestoneCreateNestedManyWithoutWorkItemInput
+  calendar?: Prisma.CalendarCreateNestedOneWithoutWorksInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedWorksInput
+  blocks?: Prisma.WorkBlockCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemUncheckedCreateWithoutAssignmentsInput = {
+  id?: string
+  sourceLineId: string
+  clientId?: string | null
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedCreateNestedManyWithoutWorkItemInput
+  blocks?: Prisma.WorkBlockUncheckedCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemUncheckedCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemCreateOrConnectWithoutAssignmentsInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutAssignmentsInput, Prisma.WorkItemUncheckedCreateWithoutAssignmentsInput>
+}
+
+export type WorkItemUpsertWithoutAssignmentsInput = {
+  update: Prisma.XOR<Prisma.WorkItemUpdateWithoutAssignmentsInput, Prisma.WorkItemUncheckedUpdateWithoutAssignmentsInput>
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutAssignmentsInput, Prisma.WorkItemUncheckedCreateWithoutAssignmentsInput>
+  where?: Prisma.WorkItemWhereInput
+}
+
+export type WorkItemUpdateToOneWithWhereWithoutAssignmentsInput = {
+  where?: Prisma.WorkItemWhereInput
+  data: Prisma.XOR<Prisma.WorkItemUpdateWithoutAssignmentsInput, Prisma.WorkItemUncheckedUpdateWithoutAssignmentsInput>
+}
+
+export type WorkItemUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  client?: Prisma.ClientUpdateOneWithoutWorkItemsNestedInput
+  milestones?: Prisma.PaymentMilestoneUpdateManyWithoutWorkItemNestedInput
+  calendar?: Prisma.CalendarUpdateOneWithoutWorksNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedWorksNestedInput
+  blocks?: Prisma.WorkBlockUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemUncheckedUpdateWithoutAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedUpdateManyWithoutWorkItemNestedInput
+  blocks?: Prisma.WorkBlockUncheckedUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUncheckedUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUncheckedUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemCreateWithoutCollaboratorPaymentsInput = {
+  id?: string
+  sourceLineId: string
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
+  client?: Prisma.ClientCreateNestedOneWithoutWorkItemsInput
+  milestones?: Prisma.PaymentMilestoneCreateNestedManyWithoutWorkItemInput
+  calendar?: Prisma.CalendarCreateNestedOneWithoutWorksInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedWorksInput
+  blocks?: Prisma.WorkBlockCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemUncheckedCreateWithoutCollaboratorPaymentsInput = {
+  id?: string
+  sourceLineId: string
+  clientId?: string | null
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedCreateNestedManyWithoutWorkItemInput
+  blocks?: Prisma.WorkBlockUncheckedCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemUncheckedCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemCreateOrConnectWithoutCollaboratorPaymentsInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutCollaboratorPaymentsInput, Prisma.WorkItemUncheckedCreateWithoutCollaboratorPaymentsInput>
+}
+
+export type WorkItemUpsertWithoutCollaboratorPaymentsInput = {
+  update: Prisma.XOR<Prisma.WorkItemUpdateWithoutCollaboratorPaymentsInput, Prisma.WorkItemUncheckedUpdateWithoutCollaboratorPaymentsInput>
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutCollaboratorPaymentsInput, Prisma.WorkItemUncheckedCreateWithoutCollaboratorPaymentsInput>
+  where?: Prisma.WorkItemWhereInput
+}
+
+export type WorkItemUpdateToOneWithWhereWithoutCollaboratorPaymentsInput = {
+  where?: Prisma.WorkItemWhereInput
+  data: Prisma.XOR<Prisma.WorkItemUpdateWithoutCollaboratorPaymentsInput, Prisma.WorkItemUncheckedUpdateWithoutCollaboratorPaymentsInput>
+}
+
+export type WorkItemUpdateWithoutCollaboratorPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  client?: Prisma.ClientUpdateOneWithoutWorkItemsNestedInput
+  milestones?: Prisma.PaymentMilestoneUpdateManyWithoutWorkItemNestedInput
+  calendar?: Prisma.CalendarUpdateOneWithoutWorksNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedWorksNestedInput
+  blocks?: Prisma.WorkBlockUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemUncheckedUpdateWithoutCollaboratorPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedUpdateManyWithoutWorkItemNestedInput
+  blocks?: Prisma.WorkBlockUncheckedUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUncheckedUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUncheckedUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemCreateWithoutHistoryInput = {
+  id?: string
+  sourceLineId: string
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
+  client?: Prisma.ClientCreateNestedOneWithoutWorkItemsInput
+  milestones?: Prisma.PaymentMilestoneCreateNestedManyWithoutWorkItemInput
+  calendar?: Prisma.CalendarCreateNestedOneWithoutWorksInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedWorksInput
+  blocks?: Prisma.WorkBlockCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemUncheckedCreateWithoutHistoryInput = {
+  id?: string
+  sourceLineId: string
+  clientId?: string | null
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedCreateNestedManyWithoutWorkItemInput
+  blocks?: Prisma.WorkBlockUncheckedCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemUncheckedCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutWorkItemInput
+}
+
+export type WorkItemCreateOrConnectWithoutHistoryInput = {
+  where: Prisma.WorkItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutHistoryInput, Prisma.WorkItemUncheckedCreateWithoutHistoryInput>
+}
+
+export type WorkItemUpsertWithoutHistoryInput = {
+  update: Prisma.XOR<Prisma.WorkItemUpdateWithoutHistoryInput, Prisma.WorkItemUncheckedUpdateWithoutHistoryInput>
+  create: Prisma.XOR<Prisma.WorkItemCreateWithoutHistoryInput, Prisma.WorkItemUncheckedCreateWithoutHistoryInput>
+  where?: Prisma.WorkItemWhereInput
+}
+
+export type WorkItemUpdateToOneWithWhereWithoutHistoryInput = {
+  where?: Prisma.WorkItemWhereInput
+  data: Prisma.XOR<Prisma.WorkItemUpdateWithoutHistoryInput, Prisma.WorkItemUncheckedUpdateWithoutHistoryInput>
+}
+
+export type WorkItemUpdateWithoutHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  client?: Prisma.ClientUpdateOneWithoutWorkItemsNestedInput
+  milestones?: Prisma.PaymentMilestoneUpdateManyWithoutWorkItemNestedInput
+  calendar?: Prisma.CalendarUpdateOneWithoutWorksNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedWorksNestedInput
+  blocks?: Prisma.WorkBlockUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemUncheckedUpdateWithoutHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedUpdateManyWithoutWorkItemNestedInput
+  blocks?: Prisma.WorkBlockUncheckedUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUncheckedUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutWorkItemNestedInput
 }
 
 export type WorkItemCreateWithoutMilestonesInput = {
@@ -621,7 +1686,18 @@ export type WorkItemCreateWithoutMilestonesInput = {
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Date | string
   dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
   client?: Prisma.ClientCreateNestedOneWithoutWorkItemsInput
+  calendar?: Prisma.CalendarCreateNestedOneWithoutWorksInput
+  completedBy?: Prisma.UserCreateNestedOneWithoutCompletedWorksInput
+  blocks?: Prisma.WorkBlockCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryCreateNestedManyWithoutWorkItemInput
 }
 
 export type WorkItemUncheckedCreateWithoutMilestonesInput = {
@@ -635,6 +1711,17 @@ export type WorkItemUncheckedCreateWithoutMilestonesInput = {
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Date | string
   dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
+  blocks?: Prisma.WorkBlockUncheckedCreateNestedManyWithoutWorkItemInput
+  checklist?: Prisma.WorkChecklistItemUncheckedCreateNestedManyWithoutWorkItemInput
+  assignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutWorkItemInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutWorkItemInput
+  history?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutWorkItemInput
 }
 
 export type WorkItemCreateOrConnectWithoutMilestonesInput = {
@@ -663,7 +1750,18 @@ export type WorkItemUpdateWithoutMilestonesInput = {
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
   client?: Prisma.ClientUpdateOneWithoutWorkItemsNestedInput
+  calendar?: Prisma.CalendarUpdateOneWithoutWorksNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedWorksNestedInput
+  blocks?: Prisma.WorkBlockUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUpdateManyWithoutWorkItemNestedInput
 }
 
 export type WorkItemUncheckedUpdateWithoutMilestonesInput = {
@@ -677,6 +1775,101 @@ export type WorkItemUncheckedUpdateWithoutMilestonesInput = {
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  blocks?: Prisma.WorkBlockUncheckedUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUncheckedUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUncheckedUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemCreateManyCompletedByInput = {
+  id?: string
+  sourceLineId: string
+  clientId?: string | null
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  previousStatus?: $Enums.WorkStatus | null
+}
+
+export type WorkItemUpdateWithoutCompletedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  client?: Prisma.ClientUpdateOneWithoutWorkItemsNestedInput
+  milestones?: Prisma.PaymentMilestoneUpdateManyWithoutWorkItemNestedInput
+  calendar?: Prisma.CalendarUpdateOneWithoutWorksNestedInput
+  blocks?: Prisma.WorkBlockUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemUncheckedUpdateWithoutCompletedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedUpdateManyWithoutWorkItemNestedInput
+  blocks?: Prisma.WorkBlockUncheckedUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUncheckedUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUncheckedUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemUncheckedUpdateManyWithoutCompletedByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
 }
 
 export type WorkItemCreateManyClientInput = {
@@ -689,6 +1882,12 @@ export type WorkItemCreateManyClientInput = {
   value: runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Date | string
   dueAt?: Date | string | null
+  calendarId?: string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
 }
 
 export type WorkItemUpdateWithoutClientInput = {
@@ -701,7 +1900,18 @@ export type WorkItemUpdateWithoutClientInput = {
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
   milestones?: Prisma.PaymentMilestoneUpdateManyWithoutWorkItemNestedInput
+  calendar?: Prisma.CalendarUpdateOneWithoutWorksNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedWorksNestedInput
+  blocks?: Prisma.WorkBlockUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUpdateManyWithoutWorkItemNestedInput
 }
 
 export type WorkItemUncheckedUpdateWithoutClientInput = {
@@ -714,7 +1924,18 @@ export type WorkItemUncheckedUpdateWithoutClientInput = {
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
   milestones?: Prisma.PaymentMilestoneUncheckedUpdateManyWithoutWorkItemNestedInput
+  blocks?: Prisma.WorkBlockUncheckedUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUncheckedUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUncheckedUpdateManyWithoutWorkItemNestedInput
 }
 
 export type WorkItemUncheckedUpdateManyWithoutClientInput = {
@@ -727,6 +1948,96 @@ export type WorkItemUncheckedUpdateManyWithoutClientInput = {
   value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  calendarId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+}
+
+export type WorkItemCreateManyCalendarInput = {
+  id?: string
+  sourceLineId: string
+  clientId?: string | null
+  customerName: string
+  name: string
+  description?: string
+  status?: $Enums.WorkStatus
+  value: runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Date | string
+  dueAt?: Date | string | null
+  color?: string | null
+  notesHtml?: string
+  completedAt?: Date | string | null
+  completedById?: string | null
+  previousStatus?: $Enums.WorkStatus | null
+}
+
+export type WorkItemUpdateWithoutCalendarInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  client?: Prisma.ClientUpdateOneWithoutWorkItemsNestedInput
+  milestones?: Prisma.PaymentMilestoneUpdateManyWithoutWorkItemNestedInput
+  completedBy?: Prisma.UserUpdateOneWithoutCompletedWorksNestedInput
+  blocks?: Prisma.WorkBlockUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemUncheckedUpdateWithoutCalendarInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
+  milestones?: Prisma.PaymentMilestoneUncheckedUpdateManyWithoutWorkItemNestedInput
+  blocks?: Prisma.WorkBlockUncheckedUpdateManyWithoutWorkItemNestedInput
+  checklist?: Prisma.WorkChecklistItemUncheckedUpdateManyWithoutWorkItemNestedInput
+  assignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutWorkItemNestedInput
+  collaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutWorkItemNestedInput
+  history?: Prisma.WorkHistoryUncheckedUpdateManyWithoutWorkItemNestedInput
+}
+
+export type WorkItemUncheckedUpdateManyWithoutCalendarInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sourceLineId?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  value?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  dueAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  color?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notesHtml?: Prisma.StringFieldUpdateOperationsInput | string
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previousStatus?: Prisma.NullableEnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus | null
 }
 
 
@@ -736,10 +2047,20 @@ export type WorkItemUncheckedUpdateManyWithoutClientInput = {
 
 export type WorkItemCountOutputType = {
   milestones: number
+  blocks: number
+  checklist: number
+  assignments: number
+  collaboratorPayments: number
+  history: number
 }
 
 export type WorkItemCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   milestones?: boolean | WorkItemCountOutputTypeCountMilestonesArgs
+  blocks?: boolean | WorkItemCountOutputTypeCountBlocksArgs
+  checklist?: boolean | WorkItemCountOutputTypeCountChecklistArgs
+  assignments?: boolean | WorkItemCountOutputTypeCountAssignmentsArgs
+  collaboratorPayments?: boolean | WorkItemCountOutputTypeCountCollaboratorPaymentsArgs
+  history?: boolean | WorkItemCountOutputTypeCountHistoryArgs
 }
 
 /**
@@ -759,6 +2080,41 @@ export type WorkItemCountOutputTypeCountMilestonesArgs<ExtArgs extends runtime.T
   where?: Prisma.PaymentMilestoneWhereInput
 }
 
+/**
+ * WorkItemCountOutputType without action
+ */
+export type WorkItemCountOutputTypeCountBlocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkBlockWhereInput
+}
+
+/**
+ * WorkItemCountOutputType without action
+ */
+export type WorkItemCountOutputTypeCountChecklistArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkChecklistItemWhereInput
+}
+
+/**
+ * WorkItemCountOutputType without action
+ */
+export type WorkItemCountOutputTypeCountAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkAssignmentWhereInput
+}
+
+/**
+ * WorkItemCountOutputType without action
+ */
+export type WorkItemCountOutputTypeCountCollaboratorPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkCollaboratorPaymentWhereInput
+}
+
+/**
+ * WorkItemCountOutputType without action
+ */
+export type WorkItemCountOutputTypeCountHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkHistoryWhereInput
+}
+
 
 export type WorkItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -771,8 +2127,21 @@ export type WorkItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   value?: boolean
   startedAt?: boolean
   dueAt?: boolean
+  calendarId?: boolean
+  color?: boolean
+  notesHtml?: boolean
+  completedAt?: boolean
+  completedById?: boolean
+  previousStatus?: boolean
   client?: boolean | Prisma.WorkItem$clientArgs<ExtArgs>
   milestones?: boolean | Prisma.WorkItem$milestonesArgs<ExtArgs>
+  calendar?: boolean | Prisma.WorkItem$calendarArgs<ExtArgs>
+  completedBy?: boolean | Prisma.WorkItem$completedByArgs<ExtArgs>
+  blocks?: boolean | Prisma.WorkItem$blocksArgs<ExtArgs>
+  checklist?: boolean | Prisma.WorkItem$checklistArgs<ExtArgs>
+  assignments?: boolean | Prisma.WorkItem$assignmentsArgs<ExtArgs>
+  collaboratorPayments?: boolean | Prisma.WorkItem$collaboratorPaymentsArgs<ExtArgs>
+  history?: boolean | Prisma.WorkItem$historyArgs<ExtArgs>
   _count?: boolean | Prisma.WorkItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workItem"]>
 
@@ -787,7 +2156,15 @@ export type WorkItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   value?: boolean
   startedAt?: boolean
   dueAt?: boolean
+  calendarId?: boolean
+  color?: boolean
+  notesHtml?: boolean
+  completedAt?: boolean
+  completedById?: boolean
+  previousStatus?: boolean
   client?: boolean | Prisma.WorkItem$clientArgs<ExtArgs>
+  calendar?: boolean | Prisma.WorkItem$calendarArgs<ExtArgs>
+  completedBy?: boolean | Prisma.WorkItem$completedByArgs<ExtArgs>
 }, ExtArgs["result"]["workItem"]>
 
 export type WorkItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -801,7 +2178,15 @@ export type WorkItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   value?: boolean
   startedAt?: boolean
   dueAt?: boolean
+  calendarId?: boolean
+  color?: boolean
+  notesHtml?: boolean
+  completedAt?: boolean
+  completedById?: boolean
+  previousStatus?: boolean
   client?: boolean | Prisma.WorkItem$clientArgs<ExtArgs>
+  calendar?: boolean | Prisma.WorkItem$calendarArgs<ExtArgs>
+  completedBy?: boolean | Prisma.WorkItem$completedByArgs<ExtArgs>
 }, ExtArgs["result"]["workItem"]>
 
 export type WorkItemSelectScalar = {
@@ -815,19 +2200,36 @@ export type WorkItemSelectScalar = {
   value?: boolean
   startedAt?: boolean
   dueAt?: boolean
+  calendarId?: boolean
+  color?: boolean
+  notesHtml?: boolean
+  completedAt?: boolean
+  completedById?: boolean
+  previousStatus?: boolean
 }
 
-export type WorkItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sourceLineId" | "clientId" | "customerName" | "name" | "description" | "status" | "value" | "startedAt" | "dueAt", ExtArgs["result"]["workItem"]>
+export type WorkItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sourceLineId" | "clientId" | "customerName" | "name" | "description" | "status" | "value" | "startedAt" | "dueAt" | "calendarId" | "color" | "notesHtml" | "completedAt" | "completedById" | "previousStatus", ExtArgs["result"]["workItem"]>
 export type WorkItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.WorkItem$clientArgs<ExtArgs>
   milestones?: boolean | Prisma.WorkItem$milestonesArgs<ExtArgs>
+  calendar?: boolean | Prisma.WorkItem$calendarArgs<ExtArgs>
+  completedBy?: boolean | Prisma.WorkItem$completedByArgs<ExtArgs>
+  blocks?: boolean | Prisma.WorkItem$blocksArgs<ExtArgs>
+  checklist?: boolean | Prisma.WorkItem$checklistArgs<ExtArgs>
+  assignments?: boolean | Prisma.WorkItem$assignmentsArgs<ExtArgs>
+  collaboratorPayments?: boolean | Prisma.WorkItem$collaboratorPaymentsArgs<ExtArgs>
+  history?: boolean | Prisma.WorkItem$historyArgs<ExtArgs>
   _count?: boolean | Prisma.WorkItemCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WorkItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.WorkItem$clientArgs<ExtArgs>
+  calendar?: boolean | Prisma.WorkItem$calendarArgs<ExtArgs>
+  completedBy?: boolean | Prisma.WorkItem$completedByArgs<ExtArgs>
 }
 export type WorkItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.WorkItem$clientArgs<ExtArgs>
+  calendar?: boolean | Prisma.WorkItem$calendarArgs<ExtArgs>
+  completedBy?: boolean | Prisma.WorkItem$completedByArgs<ExtArgs>
 }
 
 export type $WorkItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -835,6 +2237,13 @@ export type $WorkItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     client: Prisma.$ClientPayload<ExtArgs> | null
     milestones: Prisma.$PaymentMilestonePayload<ExtArgs>[]
+    calendar: Prisma.$CalendarPayload<ExtArgs> | null
+    completedBy: Prisma.$UserPayload<ExtArgs> | null
+    blocks: Prisma.$WorkBlockPayload<ExtArgs>[]
+    checklist: Prisma.$WorkChecklistItemPayload<ExtArgs>[]
+    assignments: Prisma.$WorkAssignmentPayload<ExtArgs>[]
+    collaboratorPayments: Prisma.$WorkCollaboratorPaymentPayload<ExtArgs>[]
+    history: Prisma.$WorkHistoryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -847,6 +2256,12 @@ export type $WorkItemPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     value: runtime.Decimal
     startedAt: Date
     dueAt: Date | null
+    calendarId: string | null
+    color: string | null
+    notesHtml: string
+    completedAt: Date | null
+    completedById: string | null
+    previousStatus: $Enums.WorkStatus | null
   }, ExtArgs["result"]["workItem"]>
   composites: {}
 }
@@ -1243,6 +2658,13 @@ export interface Prisma__WorkItemClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   client<T extends Prisma.WorkItem$clientArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkItem$clientArgs<ExtArgs>>): Prisma.Prisma__ClientClient<runtime.Types.Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   milestones<T extends Prisma.WorkItem$milestonesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkItem$milestonesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentMilestonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  calendar<T extends Prisma.WorkItem$calendarArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkItem$calendarArgs<ExtArgs>>): Prisma.Prisma__CalendarClient<runtime.Types.Result.GetResult<Prisma.$CalendarPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  completedBy<T extends Prisma.WorkItem$completedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkItem$completedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  blocks<T extends Prisma.WorkItem$blocksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkItem$blocksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkBlockPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  checklist<T extends Prisma.WorkItem$checklistArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkItem$checklistArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkChecklistItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignments<T extends Prisma.WorkItem$assignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkItem$assignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  collaboratorPayments<T extends Prisma.WorkItem$collaboratorPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkItem$collaboratorPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkCollaboratorPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  history<T extends Prisma.WorkItem$historyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkItem$historyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1282,6 +2704,12 @@ export interface WorkItemFieldRefs {
   readonly value: Prisma.FieldRef<"WorkItem", 'Decimal'>
   readonly startedAt: Prisma.FieldRef<"WorkItem", 'DateTime'>
   readonly dueAt: Prisma.FieldRef<"WorkItem", 'DateTime'>
+  readonly calendarId: Prisma.FieldRef<"WorkItem", 'String'>
+  readonly color: Prisma.FieldRef<"WorkItem", 'String'>
+  readonly notesHtml: Prisma.FieldRef<"WorkItem", 'String'>
+  readonly completedAt: Prisma.FieldRef<"WorkItem", 'DateTime'>
+  readonly completedById: Prisma.FieldRef<"WorkItem", 'String'>
+  readonly previousStatus: Prisma.FieldRef<"WorkItem", 'WorkStatus'>
 }
     
 
@@ -1723,6 +3151,164 @@ export type WorkItem$milestonesArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.PaymentMilestoneScalarFieldEnum | Prisma.PaymentMilestoneScalarFieldEnum[]
+}
+
+/**
+ * WorkItem.calendar
+ */
+export type WorkItem$calendarArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Calendar
+   */
+  select?: Prisma.CalendarSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Calendar
+   */
+  omit?: Prisma.CalendarOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarInclude<ExtArgs> | null
+  where?: Prisma.CalendarWhereInput
+}
+
+/**
+ * WorkItem.completedBy
+ */
+export type WorkItem$completedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+}
+
+/**
+ * WorkItem.blocks
+ */
+export type WorkItem$blocksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkBlock
+   */
+  select?: Prisma.WorkBlockSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkBlock
+   */
+  omit?: Prisma.WorkBlockOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkBlockInclude<ExtArgs> | null
+  where?: Prisma.WorkBlockWhereInput
+  orderBy?: Prisma.WorkBlockOrderByWithRelationInput | Prisma.WorkBlockOrderByWithRelationInput[]
+  cursor?: Prisma.WorkBlockWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkBlockScalarFieldEnum | Prisma.WorkBlockScalarFieldEnum[]
+}
+
+/**
+ * WorkItem.checklist
+ */
+export type WorkItem$checklistArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkChecklistItem
+   */
+  select?: Prisma.WorkChecklistItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkChecklistItem
+   */
+  omit?: Prisma.WorkChecklistItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkChecklistItemInclude<ExtArgs> | null
+  where?: Prisma.WorkChecklistItemWhereInput
+  orderBy?: Prisma.WorkChecklistItemOrderByWithRelationInput | Prisma.WorkChecklistItemOrderByWithRelationInput[]
+  cursor?: Prisma.WorkChecklistItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkChecklistItemScalarFieldEnum | Prisma.WorkChecklistItemScalarFieldEnum[]
+}
+
+/**
+ * WorkItem.assignments
+ */
+export type WorkItem$assignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkAssignment
+   */
+  select?: Prisma.WorkAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkAssignment
+   */
+  omit?: Prisma.WorkAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkAssignmentInclude<ExtArgs> | null
+  where?: Prisma.WorkAssignmentWhereInput
+  orderBy?: Prisma.WorkAssignmentOrderByWithRelationInput | Prisma.WorkAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.WorkAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkAssignmentScalarFieldEnum | Prisma.WorkAssignmentScalarFieldEnum[]
+}
+
+/**
+ * WorkItem.collaboratorPayments
+ */
+export type WorkItem$collaboratorPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkCollaboratorPayment
+   */
+  select?: Prisma.WorkCollaboratorPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkCollaboratorPayment
+   */
+  omit?: Prisma.WorkCollaboratorPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkCollaboratorPaymentInclude<ExtArgs> | null
+  where?: Prisma.WorkCollaboratorPaymentWhereInput
+  orderBy?: Prisma.WorkCollaboratorPaymentOrderByWithRelationInput | Prisma.WorkCollaboratorPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.WorkCollaboratorPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkCollaboratorPaymentScalarFieldEnum | Prisma.WorkCollaboratorPaymentScalarFieldEnum[]
+}
+
+/**
+ * WorkItem.history
+ */
+export type WorkItem$historyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkHistory
+   */
+  select?: Prisma.WorkHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkHistory
+   */
+  omit?: Prisma.WorkHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkHistoryInclude<ExtArgs> | null
+  where?: Prisma.WorkHistoryWhereInput
+  orderBy?: Prisma.WorkHistoryOrderByWithRelationInput | Prisma.WorkHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.WorkHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkHistoryScalarFieldEnum | Prisma.WorkHistoryScalarFieldEnum[]
 }
 
 /**

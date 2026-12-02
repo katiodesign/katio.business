@@ -103,6 +103,56 @@ export type InvoiceLine = Prisma.InvoiceLineModel
  */
 export type WorkItem = Prisma.WorkItemModel
 /**
+ * Model Calendar
+ * 
+ */
+export type Calendar = Prisma.CalendarModel
+/**
+ * Model WorkBlock
+ * 
+ */
+export type WorkBlock = Prisma.WorkBlockModel
+/**
+ * Model WorkChecklistItem
+ * 
+ */
+export type WorkChecklistItem = Prisma.WorkChecklistItemModel
+/**
+ * Model WorkAssignment
+ * 
+ */
+export type WorkAssignment = Prisma.WorkAssignmentModel
+/**
+ * Model WorkCollaboratorPayment
+ * 
+ */
+export type WorkCollaboratorPayment = Prisma.WorkCollaboratorPaymentModel
+/**
+ * Model WorkHistory
+ * 
+ */
+export type WorkHistory = Prisma.WorkHistoryModel
+/**
+ * Model CalendarPreference
+ * 
+ */
+export type CalendarPreference = Prisma.CalendarPreferenceModel
+/**
+ * Model CalendarUserPreference
+ * 
+ */
+export type CalendarUserPreference = Prisma.CalendarUserPreferenceModel
+/**
+ * Model WorkAvailability
+ * 
+ */
+export type WorkAvailability = Prisma.WorkAvailabilityModel
+/**
+ * Model CalendarEvent
+ * 
+ */
+export type CalendarEvent = Prisma.CalendarEventModel
+/**
  * Model PaymentMilestone
  * 
  */

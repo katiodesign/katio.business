@@ -261,6 +261,13 @@ export type UserWhereInput = {
   notificationReads?: Prisma.NotificationReadListRelationFilter
   passwordResets?: Prisma.PasswordResetListRelationFilter
   sessions?: Prisma.AuthSessionListRelationFilter
+  workAssignments?: Prisma.WorkAssignmentListRelationFilter
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentListRelationFilter
+  workHistory?: Prisma.WorkHistoryListRelationFilter
+  completedWorks?: Prisma.WorkItemListRelationFilter
+  calendarPreferences?: Prisma.CalendarPreferenceListRelationFilter
+  calendarUserPreference?: Prisma.XOR<Prisma.CalendarUserPreferenceNullableScalarRelationFilter, Prisma.CalendarUserPreferenceWhereInput> | null
+  workAvailability?: Prisma.XOR<Prisma.WorkAvailabilityNullableScalarRelationFilter, Prisma.WorkAvailabilityWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -279,6 +286,13 @@ export type UserOrderByWithRelationInput = {
   notificationReads?: Prisma.NotificationReadOrderByRelationAggregateInput
   passwordResets?: Prisma.PasswordResetOrderByRelationAggregateInput
   sessions?: Prisma.AuthSessionOrderByRelationAggregateInput
+  workAssignments?: Prisma.WorkAssignmentOrderByRelationAggregateInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentOrderByRelationAggregateInput
+  workHistory?: Prisma.WorkHistoryOrderByRelationAggregateInput
+  completedWorks?: Prisma.WorkItemOrderByRelationAggregateInput
+  calendarPreferences?: Prisma.CalendarPreferenceOrderByRelationAggregateInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceOrderByWithRelationInput
+  workAvailability?: Prisma.WorkAvailabilityOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -300,6 +314,13 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   notificationReads?: Prisma.NotificationReadListRelationFilter
   passwordResets?: Prisma.PasswordResetListRelationFilter
   sessions?: Prisma.AuthSessionListRelationFilter
+  workAssignments?: Prisma.WorkAssignmentListRelationFilter
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentListRelationFilter
+  workHistory?: Prisma.WorkHistoryListRelationFilter
+  completedWorks?: Prisma.WorkItemListRelationFilter
+  calendarPreferences?: Prisma.CalendarPreferenceListRelationFilter
+  calendarUserPreference?: Prisma.XOR<Prisma.CalendarUserPreferenceNullableScalarRelationFilter, Prisma.CalendarUserPreferenceWhereInput> | null
+  workAvailability?: Prisma.XOR<Prisma.WorkAvailabilityNullableScalarRelationFilter, Prisma.WorkAvailabilityWhereInput> | null
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -352,6 +373,13 @@ export type UserCreateInput = {
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -370,6 +398,13 @@ export type UserUncheckedCreateInput = {
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -388,6 +423,13 @@ export type UserUpdateInput = {
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -406,6 +448,13 @@ export type UserUncheckedUpdateInput = {
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -570,6 +619,108 @@ export type UserUpdateOneRequiredWithoutRolesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutRolesInput, Prisma.UserUpdateWithoutRolesInput>, Prisma.UserUncheckedUpdateWithoutRolesInput>
 }
 
+export type UserCreateNestedOneWithoutCompletedWorksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCompletedWorksInput, Prisma.UserUncheckedCreateWithoutCompletedWorksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCompletedWorksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutCompletedWorksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCompletedWorksInput, Prisma.UserUncheckedCreateWithoutCompletedWorksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCompletedWorksInput
+  upsert?: Prisma.UserUpsertWithoutCompletedWorksInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCompletedWorksInput, Prisma.UserUpdateWithoutCompletedWorksInput>, Prisma.UserUncheckedUpdateWithoutCompletedWorksInput>
+}
+
+export type UserCreateNestedOneWithoutWorkAssignmentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkAssignmentsInput, Prisma.UserUncheckedCreateWithoutWorkAssignmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkAssignmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWorkAssignmentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkAssignmentsInput, Prisma.UserUncheckedCreateWithoutWorkAssignmentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkAssignmentsInput
+  upsert?: Prisma.UserUpsertWithoutWorkAssignmentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkAssignmentsInput, Prisma.UserUpdateWithoutWorkAssignmentsInput>, Prisma.UserUncheckedUpdateWithoutWorkAssignmentsInput>
+}
+
+export type UserCreateNestedOneWithoutWorkCollaboratorPaymentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkCollaboratorPaymentsInput, Prisma.UserUncheckedCreateWithoutWorkCollaboratorPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkCollaboratorPaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWorkCollaboratorPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkCollaboratorPaymentsInput, Prisma.UserUncheckedCreateWithoutWorkCollaboratorPaymentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkCollaboratorPaymentsInput
+  upsert?: Prisma.UserUpsertWithoutWorkCollaboratorPaymentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkCollaboratorPaymentsInput, Prisma.UserUpdateWithoutWorkCollaboratorPaymentsInput>, Prisma.UserUncheckedUpdateWithoutWorkCollaboratorPaymentsInput>
+}
+
+export type UserCreateNestedOneWithoutWorkHistoryInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkHistoryInput, Prisma.UserUncheckedCreateWithoutWorkHistoryInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkHistoryInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutWorkHistoryNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkHistoryInput, Prisma.UserUncheckedCreateWithoutWorkHistoryInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkHistoryInput
+  upsert?: Prisma.UserUpsertWithoutWorkHistoryInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkHistoryInput, Prisma.UserUpdateWithoutWorkHistoryInput>, Prisma.UserUncheckedUpdateWithoutWorkHistoryInput>
+}
+
+export type UserCreateNestedOneWithoutCalendarPreferencesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCalendarPreferencesInput, Prisma.UserUncheckedCreateWithoutCalendarPreferencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCalendarPreferencesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCalendarPreferencesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCalendarPreferencesInput, Prisma.UserUncheckedCreateWithoutCalendarPreferencesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCalendarPreferencesInput
+  upsert?: Prisma.UserUpsertWithoutCalendarPreferencesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCalendarPreferencesInput, Prisma.UserUpdateWithoutCalendarPreferencesInput>, Prisma.UserUncheckedUpdateWithoutCalendarPreferencesInput>
+}
+
+export type UserCreateNestedOneWithoutCalendarUserPreferenceInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCalendarUserPreferenceInput, Prisma.UserUncheckedCreateWithoutCalendarUserPreferenceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCalendarUserPreferenceInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCalendarUserPreferenceNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCalendarUserPreferenceInput, Prisma.UserUncheckedCreateWithoutCalendarUserPreferenceInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCalendarUserPreferenceInput
+  upsert?: Prisma.UserUpsertWithoutCalendarUserPreferenceInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCalendarUserPreferenceInput, Prisma.UserUpdateWithoutCalendarUserPreferenceInput>, Prisma.UserUncheckedUpdateWithoutCalendarUserPreferenceInput>
+}
+
+export type UserCreateNestedOneWithoutWorkAvailabilityInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkAvailabilityInput, Prisma.UserUncheckedCreateWithoutWorkAvailabilityInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkAvailabilityInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutWorkAvailabilityNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutWorkAvailabilityInput, Prisma.UserUncheckedCreateWithoutWorkAvailabilityInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutWorkAvailabilityInput
+  upsert?: Prisma.UserUpsertWithoutWorkAvailabilityInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutWorkAvailabilityInput, Prisma.UserUpdateWithoutWorkAvailabilityInput>, Prisma.UserUncheckedUpdateWithoutWorkAvailabilityInput>
+}
+
 export type UserCreateNestedOneWithoutAuditLogsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsInput, Prisma.UserUncheckedCreateWithoutAuditLogsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsInput
@@ -615,6 +766,13 @@ export type UserCreateWithoutPasswordResetsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPasswordResetsInput = {
@@ -632,6 +790,13 @@ export type UserUncheckedCreateWithoutPasswordResetsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPasswordResetsInput = {
@@ -665,6 +830,13 @@ export type UserUpdateWithoutPasswordResetsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPasswordResetsInput = {
@@ -682,6 +854,13 @@ export type UserUncheckedUpdateWithoutPasswordResetsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -699,6 +878,13 @@ export type UserCreateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -716,6 +902,13 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -749,6 +942,13 @@ export type UserUpdateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -766,6 +966,13 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutRolesInput = {
@@ -783,6 +990,13 @@ export type UserCreateWithoutRolesInput = {
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutRolesInput = {
@@ -800,6 +1014,13 @@ export type UserUncheckedCreateWithoutRolesInput = {
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutRolesInput = {
@@ -833,6 +1054,13 @@ export type UserUpdateWithoutRolesInput = {
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRolesInput = {
@@ -850,6 +1078,797 @@ export type UserUncheckedUpdateWithoutRolesInput = {
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCompletedWorksInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCompletedWorksInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCompletedWorksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCompletedWorksInput, Prisma.UserUncheckedCreateWithoutCompletedWorksInput>
+}
+
+export type UserUpsertWithoutCompletedWorksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCompletedWorksInput, Prisma.UserUncheckedUpdateWithoutCompletedWorksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCompletedWorksInput, Prisma.UserUncheckedCreateWithoutCompletedWorksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCompletedWorksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCompletedWorksInput, Prisma.UserUncheckedUpdateWithoutCompletedWorksInput>
+}
+
+export type UserUpdateWithoutCompletedWorksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCompletedWorksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWorkAssignmentsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWorkAssignmentsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWorkAssignmentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkAssignmentsInput, Prisma.UserUncheckedCreateWithoutWorkAssignmentsInput>
+}
+
+export type UserUpsertWithoutWorkAssignmentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkAssignmentsInput, Prisma.UserUncheckedUpdateWithoutWorkAssignmentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkAssignmentsInput, Prisma.UserUncheckedCreateWithoutWorkAssignmentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkAssignmentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkAssignmentsInput, Prisma.UserUncheckedUpdateWithoutWorkAssignmentsInput>
+}
+
+export type UserUpdateWithoutWorkAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkAssignmentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWorkCollaboratorPaymentsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWorkCollaboratorPaymentsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWorkCollaboratorPaymentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkCollaboratorPaymentsInput, Prisma.UserUncheckedCreateWithoutWorkCollaboratorPaymentsInput>
+}
+
+export type UserUpsertWithoutWorkCollaboratorPaymentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkCollaboratorPaymentsInput, Prisma.UserUncheckedUpdateWithoutWorkCollaboratorPaymentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkCollaboratorPaymentsInput, Prisma.UserUncheckedCreateWithoutWorkCollaboratorPaymentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkCollaboratorPaymentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkCollaboratorPaymentsInput, Prisma.UserUncheckedUpdateWithoutWorkCollaboratorPaymentsInput>
+}
+
+export type UserUpdateWithoutWorkCollaboratorPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkCollaboratorPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWorkHistoryInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWorkHistoryInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWorkHistoryInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkHistoryInput, Prisma.UserUncheckedCreateWithoutWorkHistoryInput>
+}
+
+export type UserUpsertWithoutWorkHistoryInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkHistoryInput, Prisma.UserUncheckedUpdateWithoutWorkHistoryInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkHistoryInput, Prisma.UserUncheckedCreateWithoutWorkHistoryInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkHistoryInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkHistoryInput, Prisma.UserUncheckedUpdateWithoutWorkHistoryInput>
+}
+
+export type UserUpdateWithoutWorkHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkHistoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCalendarPreferencesInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCalendarPreferencesInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCalendarPreferencesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCalendarPreferencesInput, Prisma.UserUncheckedCreateWithoutCalendarPreferencesInput>
+}
+
+export type UserUpsertWithoutCalendarPreferencesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCalendarPreferencesInput, Prisma.UserUncheckedUpdateWithoutCalendarPreferencesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCalendarPreferencesInput, Prisma.UserUncheckedCreateWithoutCalendarPreferencesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCalendarPreferencesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCalendarPreferencesInput, Prisma.UserUncheckedUpdateWithoutCalendarPreferencesInput>
+}
+
+export type UserUpdateWithoutCalendarPreferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCalendarPreferencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutCalendarUserPreferenceInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutCalendarUserPreferenceInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutCalendarUserPreferenceInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCalendarUserPreferenceInput, Prisma.UserUncheckedCreateWithoutCalendarUserPreferenceInput>
+}
+
+export type UserUpsertWithoutCalendarUserPreferenceInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCalendarUserPreferenceInput, Prisma.UserUncheckedUpdateWithoutCalendarUserPreferenceInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCalendarUserPreferenceInput, Prisma.UserUncheckedCreateWithoutCalendarUserPreferenceInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCalendarUserPreferenceInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCalendarUserPreferenceInput, Prisma.UserUncheckedUpdateWithoutCalendarUserPreferenceInput>
+}
+
+export type UserUpdateWithoutCalendarUserPreferenceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCalendarUserPreferenceInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutWorkAvailabilityInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutWorkAvailabilityInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  active?: boolean
+  sessionVersion?: number
+  lastLoginAt?: Date | string | null
+  theme?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
+  passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
+  sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutWorkAvailabilityInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkAvailabilityInput, Prisma.UserUncheckedCreateWithoutWorkAvailabilityInput>
+}
+
+export type UserUpsertWithoutWorkAvailabilityInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutWorkAvailabilityInput, Prisma.UserUncheckedUpdateWithoutWorkAvailabilityInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutWorkAvailabilityInput, Prisma.UserUncheckedCreateWithoutWorkAvailabilityInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutWorkAvailabilityInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutWorkAvailabilityInput, Prisma.UserUncheckedUpdateWithoutWorkAvailabilityInput>
+}
+
+export type UserUpdateWithoutWorkAvailabilityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutWorkAvailabilityInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  theme?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
+  passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
+  sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -867,6 +1886,13 @@ export type UserCreateWithoutAuditLogsInput = {
   notificationReads?: Prisma.NotificationReadCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -884,6 +1910,13 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   notificationReads?: Prisma.NotificationReadUncheckedCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -917,6 +1950,13 @@ export type UserUpdateWithoutAuditLogsInput = {
   notificationReads?: Prisma.NotificationReadUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -934,6 +1974,13 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   notificationReads?: Prisma.NotificationReadUncheckedUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutNotificationReadsInput = {
@@ -951,6 +1998,13 @@ export type UserCreateWithoutNotificationReadsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutNotificationReadsInput = {
@@ -968,6 +2022,13 @@ export type UserUncheckedCreateWithoutNotificationReadsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   passwordResets?: Prisma.PasswordResetUncheckedCreateNestedManyWithoutUserInput
   sessions?: Prisma.AuthSessionUncheckedCreateNestedManyWithoutUserInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedCreateNestedManyWithoutUserInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedCreateNestedManyWithoutUserInput
+  workHistory?: Prisma.WorkHistoryUncheckedCreateNestedManyWithoutUserInput
+  completedWorks?: Prisma.WorkItemUncheckedCreateNestedManyWithoutCompletedByInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedCreateNestedManyWithoutUserInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedCreateNestedOneWithoutUserInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutNotificationReadsInput = {
@@ -1001,6 +2062,13 @@ export type UserUpdateWithoutNotificationReadsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationReadsInput = {
@@ -1018,6 +2086,13 @@ export type UserUncheckedUpdateWithoutNotificationReadsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   passwordResets?: Prisma.PasswordResetUncheckedUpdateManyWithoutUserNestedInput
   sessions?: Prisma.AuthSessionUncheckedUpdateManyWithoutUserNestedInput
+  workAssignments?: Prisma.WorkAssignmentUncheckedUpdateManyWithoutUserNestedInput
+  workCollaboratorPayments?: Prisma.WorkCollaboratorPaymentUncheckedUpdateManyWithoutUserNestedInput
+  workHistory?: Prisma.WorkHistoryUncheckedUpdateManyWithoutUserNestedInput
+  completedWorks?: Prisma.WorkItemUncheckedUpdateManyWithoutCompletedByNestedInput
+  calendarPreferences?: Prisma.CalendarPreferenceUncheckedUpdateManyWithoutUserNestedInput
+  calendarUserPreference?: Prisma.CalendarUserPreferenceUncheckedUpdateOneWithoutUserNestedInput
+  workAvailability?: Prisma.WorkAvailabilityUncheckedUpdateOneWithoutUserNestedInput
 }
 
 
@@ -1031,6 +2106,11 @@ export type UserCountOutputType = {
   notificationReads: number
   passwordResets: number
   sessions: number
+  workAssignments: number
+  workCollaboratorPayments: number
+  workHistory: number
+  completedWorks: number
+  calendarPreferences: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1039,6 +2119,11 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   notificationReads?: boolean | UserCountOutputTypeCountNotificationReadsArgs
   passwordResets?: boolean | UserCountOutputTypeCountPasswordResetsArgs
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  workAssignments?: boolean | UserCountOutputTypeCountWorkAssignmentsArgs
+  workCollaboratorPayments?: boolean | UserCountOutputTypeCountWorkCollaboratorPaymentsArgs
+  workHistory?: boolean | UserCountOutputTypeCountWorkHistoryArgs
+  completedWorks?: boolean | UserCountOutputTypeCountCompletedWorksArgs
+  calendarPreferences?: boolean | UserCountOutputTypeCountCalendarPreferencesArgs
 }
 
 /**
@@ -1086,6 +2171,41 @@ export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.AuthSessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkAssignmentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkCollaboratorPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkCollaboratorPaymentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountWorkHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkHistoryWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCompletedWorksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.WorkItemWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCalendarPreferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CalendarPreferenceWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1103,6 +2223,13 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notificationReads?: boolean | Prisma.User$notificationReadsArgs<ExtArgs>
   passwordResets?: boolean | Prisma.User$passwordResetsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  workAssignments?: boolean | Prisma.User$workAssignmentsArgs<ExtArgs>
+  workCollaboratorPayments?: boolean | Prisma.User$workCollaboratorPaymentsArgs<ExtArgs>
+  workHistory?: boolean | Prisma.User$workHistoryArgs<ExtArgs>
+  completedWorks?: boolean | Prisma.User$completedWorksArgs<ExtArgs>
+  calendarPreferences?: boolean | Prisma.User$calendarPreferencesArgs<ExtArgs>
+  calendarUserPreference?: boolean | Prisma.User$calendarUserPreferenceArgs<ExtArgs>
+  workAvailability?: boolean | Prisma.User$workAvailabilityArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1152,6 +2279,13 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notificationReads?: boolean | Prisma.User$notificationReadsArgs<ExtArgs>
   passwordResets?: boolean | Prisma.User$passwordResetsArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  workAssignments?: boolean | Prisma.User$workAssignmentsArgs<ExtArgs>
+  workCollaboratorPayments?: boolean | Prisma.User$workCollaboratorPaymentsArgs<ExtArgs>
+  workHistory?: boolean | Prisma.User$workHistoryArgs<ExtArgs>
+  completedWorks?: boolean | Prisma.User$completedWorksArgs<ExtArgs>
+  calendarPreferences?: boolean | Prisma.User$calendarPreferencesArgs<ExtArgs>
+  calendarUserPreference?: boolean | Prisma.User$calendarUserPreferenceArgs<ExtArgs>
+  workAvailability?: boolean | Prisma.User$workAvailabilityArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1165,6 +2299,13 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     notificationReads: Prisma.$NotificationReadPayload<ExtArgs>[]
     passwordResets: Prisma.$PasswordResetPayload<ExtArgs>[]
     sessions: Prisma.$AuthSessionPayload<ExtArgs>[]
+    workAssignments: Prisma.$WorkAssignmentPayload<ExtArgs>[]
+    workCollaboratorPayments: Prisma.$WorkCollaboratorPaymentPayload<ExtArgs>[]
+    workHistory: Prisma.$WorkHistoryPayload<ExtArgs>[]
+    completedWorks: Prisma.$WorkItemPayload<ExtArgs>[]
+    calendarPreferences: Prisma.$CalendarPreferencePayload<ExtArgs>[]
+    calendarUserPreference: Prisma.$CalendarUserPreferencePayload<ExtArgs> | null
+    workAvailability: Prisma.$WorkAvailabilityPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1576,6 +2717,13 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   notificationReads<T extends Prisma.User$notificationReadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationReadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationReadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passwordResets<T extends Prisma.User$passwordResetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workAssignments<T extends Prisma.User$workAssignmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workCollaboratorPayments<T extends Prisma.User$workCollaboratorPaymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workCollaboratorPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkCollaboratorPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  workHistory<T extends Prisma.User$workHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  completedWorks<T extends Prisma.User$completedWorksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$completedWorksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  calendarPreferences<T extends Prisma.User$calendarPreferencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$calendarPreferencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarPreferencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  calendarUserPreference<T extends Prisma.User$calendarUserPreferenceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$calendarUserPreferenceArgs<ExtArgs>>): Prisma.Prisma__CalendarUserPreferenceClient<runtime.Types.Result.GetResult<Prisma.$CalendarUserPreferencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  workAvailability<T extends Prisma.User$workAvailabilityArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workAvailabilityArgs<ExtArgs>>): Prisma.Prisma__WorkAvailabilityClient<runtime.Types.Result.GetResult<Prisma.$WorkAvailabilityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2125,6 +3273,164 @@ export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.AuthSessionScalarFieldEnum | Prisma.AuthSessionScalarFieldEnum[]
+}
+
+/**
+ * User.workAssignments
+ */
+export type User$workAssignmentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkAssignment
+   */
+  select?: Prisma.WorkAssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkAssignment
+   */
+  omit?: Prisma.WorkAssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkAssignmentInclude<ExtArgs> | null
+  where?: Prisma.WorkAssignmentWhereInput
+  orderBy?: Prisma.WorkAssignmentOrderByWithRelationInput | Prisma.WorkAssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.WorkAssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkAssignmentScalarFieldEnum | Prisma.WorkAssignmentScalarFieldEnum[]
+}
+
+/**
+ * User.workCollaboratorPayments
+ */
+export type User$workCollaboratorPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkCollaboratorPayment
+   */
+  select?: Prisma.WorkCollaboratorPaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkCollaboratorPayment
+   */
+  omit?: Prisma.WorkCollaboratorPaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkCollaboratorPaymentInclude<ExtArgs> | null
+  where?: Prisma.WorkCollaboratorPaymentWhereInput
+  orderBy?: Prisma.WorkCollaboratorPaymentOrderByWithRelationInput | Prisma.WorkCollaboratorPaymentOrderByWithRelationInput[]
+  cursor?: Prisma.WorkCollaboratorPaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkCollaboratorPaymentScalarFieldEnum | Prisma.WorkCollaboratorPaymentScalarFieldEnum[]
+}
+
+/**
+ * User.workHistory
+ */
+export type User$workHistoryArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkHistory
+   */
+  select?: Prisma.WorkHistorySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkHistory
+   */
+  omit?: Prisma.WorkHistoryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkHistoryInclude<ExtArgs> | null
+  where?: Prisma.WorkHistoryWhereInput
+  orderBy?: Prisma.WorkHistoryOrderByWithRelationInput | Prisma.WorkHistoryOrderByWithRelationInput[]
+  cursor?: Prisma.WorkHistoryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkHistoryScalarFieldEnum | Prisma.WorkHistoryScalarFieldEnum[]
+}
+
+/**
+ * User.completedWorks
+ */
+export type User$completedWorksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkItem
+   */
+  select?: Prisma.WorkItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkItem
+   */
+  omit?: Prisma.WorkItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkItemInclude<ExtArgs> | null
+  where?: Prisma.WorkItemWhereInput
+  orderBy?: Prisma.WorkItemOrderByWithRelationInput | Prisma.WorkItemOrderByWithRelationInput[]
+  cursor?: Prisma.WorkItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.WorkItemScalarFieldEnum | Prisma.WorkItemScalarFieldEnum[]
+}
+
+/**
+ * User.calendarPreferences
+ */
+export type User$calendarPreferencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarPreference
+   */
+  select?: Prisma.CalendarPreferenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarPreference
+   */
+  omit?: Prisma.CalendarPreferenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarPreferenceInclude<ExtArgs> | null
+  where?: Prisma.CalendarPreferenceWhereInput
+  orderBy?: Prisma.CalendarPreferenceOrderByWithRelationInput | Prisma.CalendarPreferenceOrderByWithRelationInput[]
+  cursor?: Prisma.CalendarPreferenceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CalendarPreferenceScalarFieldEnum | Prisma.CalendarPreferenceScalarFieldEnum[]
+}
+
+/**
+ * User.calendarUserPreference
+ */
+export type User$calendarUserPreferenceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarUserPreference
+   */
+  select?: Prisma.CalendarUserPreferenceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarUserPreference
+   */
+  omit?: Prisma.CalendarUserPreferenceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarUserPreferenceInclude<ExtArgs> | null
+  where?: Prisma.CalendarUserPreferenceWhereInput
+}
+
+/**
+ * User.workAvailability
+ */
+export type User$workAvailabilityArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the WorkAvailability
+   */
+  select?: Prisma.WorkAvailabilitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the WorkAvailability
+   */
+  omit?: Prisma.WorkAvailabilityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.WorkAvailabilityInclude<ExtArgs> | null
+  where?: Prisma.WorkAvailabilityWhereInput
 }
 
 /**

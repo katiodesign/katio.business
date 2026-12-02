@@ -216,6 +216,7 @@ export type ClientWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   quotes?: Prisma.QuoteListRelationFilter
   workItems?: Prisma.WorkItemListRelationFilter
+  calendarEvents?: Prisma.CalendarEventListRelationFilter
   subscriptions?: Prisma.SubscriptionListRelationFilter
   credentials?: Prisma.CredentialListRelationFilter
 }
@@ -232,6 +233,7 @@ export type ClientOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   quotes?: Prisma.QuoteOrderByRelationAggregateInput
   workItems?: Prisma.WorkItemOrderByRelationAggregateInput
+  calendarEvents?: Prisma.CalendarEventOrderByRelationAggregateInput
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
   credentials?: Prisma.CredentialOrderByRelationAggregateInput
 }
@@ -251,6 +253,7 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   quotes?: Prisma.QuoteListRelationFilter
   workItems?: Prisma.WorkItemListRelationFilter
+  calendarEvents?: Prisma.CalendarEventListRelationFilter
   subscriptions?: Prisma.SubscriptionListRelationFilter
   credentials?: Prisma.CredentialListRelationFilter
 }, "id" | "identification">
@@ -297,6 +300,7 @@ export type ClientCreateInput = {
   updatedAt?: Date | string
   quotes?: Prisma.QuoteCreateNestedManyWithoutClientInput
   workItems?: Prisma.WorkItemCreateNestedManyWithoutClientInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutClientInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutClientInput
   credentials?: Prisma.CredentialCreateNestedManyWithoutClientInput
 }
@@ -313,6 +317,7 @@ export type ClientUncheckedCreateInput = {
   updatedAt?: Date | string
   quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutClientInput
   workItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutClientInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClientInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutClientInput
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutClientInput
 }
@@ -329,6 +334,7 @@ export type ClientUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUpdateManyWithoutClientNestedInput
   workItems?: Prisma.WorkItemUpdateManyWithoutClientNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutClientNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutClientNestedInput
   credentials?: Prisma.CredentialUpdateManyWithoutClientNestedInput
 }
@@ -345,6 +351,7 @@ export type ClientUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutClientNestedInput
   workItems?: Prisma.WorkItemUncheckedUpdateManyWithoutClientNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutClientNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutClientNestedInput
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutClientNestedInput
 }
@@ -467,6 +474,22 @@ export type ClientUpdateOneWithoutWorkItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutWorkItemsInput, Prisma.ClientUpdateWithoutWorkItemsInput>, Prisma.ClientUncheckedUpdateWithoutWorkItemsInput>
 }
 
+export type ClientCreateNestedOneWithoutCalendarEventsInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutCalendarEventsInput, Prisma.ClientUncheckedCreateWithoutCalendarEventsInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutCalendarEventsInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneWithoutCalendarEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutCalendarEventsInput, Prisma.ClientUncheckedCreateWithoutCalendarEventsInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutCalendarEventsInput
+  upsert?: Prisma.ClientUpsertWithoutCalendarEventsInput
+  disconnect?: Prisma.ClientWhereInput | boolean
+  delete?: Prisma.ClientWhereInput | boolean
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutCalendarEventsInput, Prisma.ClientUpdateWithoutCalendarEventsInput>, Prisma.ClientUncheckedUpdateWithoutCalendarEventsInput>
+}
+
 export type ClientCreateNestedOneWithoutSubscriptionsInput = {
   create?: Prisma.XOR<Prisma.ClientCreateWithoutSubscriptionsInput, Prisma.ClientUncheckedCreateWithoutSubscriptionsInput>
   connectOrCreate?: Prisma.ClientCreateOrConnectWithoutSubscriptionsInput
@@ -506,6 +529,7 @@ export type ClientCreateWithoutQuotesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   workItems?: Prisma.WorkItemCreateNestedManyWithoutClientInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutClientInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutClientInput
   credentials?: Prisma.CredentialCreateNestedManyWithoutClientInput
 }
@@ -521,6 +545,7 @@ export type ClientUncheckedCreateWithoutQuotesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   workItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutClientInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClientInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutClientInput
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutClientInput
 }
@@ -552,6 +577,7 @@ export type ClientUpdateWithoutQuotesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workItems?: Prisma.WorkItemUpdateManyWithoutClientNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutClientNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutClientNestedInput
   credentials?: Prisma.CredentialUpdateManyWithoutClientNestedInput
 }
@@ -567,6 +593,7 @@ export type ClientUncheckedUpdateWithoutQuotesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workItems?: Prisma.WorkItemUncheckedUpdateManyWithoutClientNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutClientNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutClientNestedInput
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutClientNestedInput
 }
@@ -582,6 +609,7 @@ export type ClientCreateWithoutWorkItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   quotes?: Prisma.QuoteCreateNestedManyWithoutClientInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutClientInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutClientInput
   credentials?: Prisma.CredentialCreateNestedManyWithoutClientInput
 }
@@ -597,6 +625,7 @@ export type ClientUncheckedCreateWithoutWorkItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutClientInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClientInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutClientInput
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutClientInput
 }
@@ -628,6 +657,7 @@ export type ClientUpdateWithoutWorkItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUpdateManyWithoutClientNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutClientNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutClientNestedInput
   credentials?: Prisma.CredentialUpdateManyWithoutClientNestedInput
 }
@@ -643,6 +673,87 @@ export type ClientUncheckedUpdateWithoutWorkItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutClientNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutClientNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutClientNestedInput
+  credentials?: Prisma.CredentialUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutCalendarEventsInput = {
+  id?: string
+  name: string
+  identification?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  quotes?: Prisma.QuoteCreateNestedManyWithoutClientInput
+  workItems?: Prisma.WorkItemCreateNestedManyWithoutClientInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutClientInput
+  credentials?: Prisma.CredentialCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutCalendarEventsInput = {
+  id?: string
+  name: string
+  identification?: string | null
+  email?: string | null
+  phone?: string | null
+  address?: string | null
+  archivedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutClientInput
+  workItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutClientInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutClientInput
+  credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutCalendarEventsInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutCalendarEventsInput, Prisma.ClientUncheckedCreateWithoutCalendarEventsInput>
+}
+
+export type ClientUpsertWithoutCalendarEventsInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutCalendarEventsInput, Prisma.ClientUncheckedUpdateWithoutCalendarEventsInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutCalendarEventsInput, Prisma.ClientUncheckedCreateWithoutCalendarEventsInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutCalendarEventsInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutCalendarEventsInput, Prisma.ClientUncheckedUpdateWithoutCalendarEventsInput>
+}
+
+export type ClientUpdateWithoutCalendarEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  identification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quotes?: Prisma.QuoteUpdateManyWithoutClientNestedInput
+  workItems?: Prisma.WorkItemUpdateManyWithoutClientNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutClientNestedInput
+  credentials?: Prisma.CredentialUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutCalendarEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  identification?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  quotes?: Prisma.QuoteUncheckedUpdateManyWithoutClientNestedInput
+  workItems?: Prisma.WorkItemUncheckedUpdateManyWithoutClientNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutClientNestedInput
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutClientNestedInput
 }
@@ -659,6 +770,7 @@ export type ClientCreateWithoutSubscriptionsInput = {
   updatedAt?: Date | string
   quotes?: Prisma.QuoteCreateNestedManyWithoutClientInput
   workItems?: Prisma.WorkItemCreateNestedManyWithoutClientInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutClientInput
   credentials?: Prisma.CredentialCreateNestedManyWithoutClientInput
 }
 
@@ -674,6 +786,7 @@ export type ClientUncheckedCreateWithoutSubscriptionsInput = {
   updatedAt?: Date | string
   quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutClientInput
   workItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutClientInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClientInput
   credentials?: Prisma.CredentialUncheckedCreateNestedManyWithoutClientInput
 }
 
@@ -705,6 +818,7 @@ export type ClientUpdateWithoutSubscriptionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUpdateManyWithoutClientNestedInput
   workItems?: Prisma.WorkItemUpdateManyWithoutClientNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutClientNestedInput
   credentials?: Prisma.CredentialUpdateManyWithoutClientNestedInput
 }
 
@@ -720,6 +834,7 @@ export type ClientUncheckedUpdateWithoutSubscriptionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutClientNestedInput
   workItems?: Prisma.WorkItemUncheckedUpdateManyWithoutClientNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutClientNestedInput
   credentials?: Prisma.CredentialUncheckedUpdateManyWithoutClientNestedInput
 }
 
@@ -735,6 +850,7 @@ export type ClientCreateWithoutCredentialsInput = {
   updatedAt?: Date | string
   quotes?: Prisma.QuoteCreateNestedManyWithoutClientInput
   workItems?: Prisma.WorkItemCreateNestedManyWithoutClientInput
+  calendarEvents?: Prisma.CalendarEventCreateNestedManyWithoutClientInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutClientInput
 }
 
@@ -750,6 +866,7 @@ export type ClientUncheckedCreateWithoutCredentialsInput = {
   updatedAt?: Date | string
   quotes?: Prisma.QuoteUncheckedCreateNestedManyWithoutClientInput
   workItems?: Prisma.WorkItemUncheckedCreateNestedManyWithoutClientInput
+  calendarEvents?: Prisma.CalendarEventUncheckedCreateNestedManyWithoutClientInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutClientInput
 }
 
@@ -781,6 +898,7 @@ export type ClientUpdateWithoutCredentialsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUpdateManyWithoutClientNestedInput
   workItems?: Prisma.WorkItemUpdateManyWithoutClientNestedInput
+  calendarEvents?: Prisma.CalendarEventUpdateManyWithoutClientNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutClientNestedInput
 }
 
@@ -796,6 +914,7 @@ export type ClientUncheckedUpdateWithoutCredentialsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotes?: Prisma.QuoteUncheckedUpdateManyWithoutClientNestedInput
   workItems?: Prisma.WorkItemUncheckedUpdateManyWithoutClientNestedInput
+  calendarEvents?: Prisma.CalendarEventUncheckedUpdateManyWithoutClientNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutClientNestedInput
 }
 
@@ -807,6 +926,7 @@ export type ClientUncheckedUpdateWithoutCredentialsInput = {
 export type ClientCountOutputType = {
   quotes: number
   workItems: number
+  calendarEvents: number
   subscriptions: number
   credentials: number
 }
@@ -814,6 +934,7 @@ export type ClientCountOutputType = {
 export type ClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   quotes?: boolean | ClientCountOutputTypeCountQuotesArgs
   workItems?: boolean | ClientCountOutputTypeCountWorkItemsArgs
+  calendarEvents?: boolean | ClientCountOutputTypeCountCalendarEventsArgs
   subscriptions?: boolean | ClientCountOutputTypeCountSubscriptionsArgs
   credentials?: boolean | ClientCountOutputTypeCountCredentialsArgs
 }
@@ -845,6 +966,13 @@ export type ClientCountOutputTypeCountWorkItemsArgs<ExtArgs extends runtime.Type
 /**
  * ClientCountOutputType without action
  */
+export type ClientCountOutputTypeCountCalendarEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CalendarEventWhereInput
+}
+
+/**
+ * ClientCountOutputType without action
+ */
 export type ClientCountOutputTypeCountSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.SubscriptionWhereInput
 }
@@ -869,6 +997,7 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   updatedAt?: boolean
   quotes?: boolean | Prisma.Client$quotesArgs<ExtArgs>
   workItems?: boolean | Prisma.Client$workItemsArgs<ExtArgs>
+  calendarEvents?: boolean | Prisma.Client$calendarEventsArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Client$subscriptionsArgs<ExtArgs>
   credentials?: boolean | Prisma.Client$credentialsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
@@ -914,6 +1043,7 @@ export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   quotes?: boolean | Prisma.Client$quotesArgs<ExtArgs>
   workItems?: boolean | Prisma.Client$workItemsArgs<ExtArgs>
+  calendarEvents?: boolean | Prisma.Client$calendarEventsArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Client$subscriptionsArgs<ExtArgs>
   credentials?: boolean | Prisma.Client$credentialsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
@@ -926,6 +1056,7 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   objects: {
     quotes: Prisma.$QuotePayload<ExtArgs>[]
     workItems: Prisma.$WorkItemPayload<ExtArgs>[]
+    calendarEvents: Prisma.$CalendarEventPayload<ExtArgs>[]
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
     credentials: Prisma.$CredentialPayload<ExtArgs>[]
   }
@@ -1335,6 +1466,7 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
   readonly [Symbol.toStringTag]: "PrismaPromise"
   quotes<T extends Prisma.Client$quotesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$quotesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   workItems<T extends Prisma.Client$workItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$workItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  calendarEvents<T extends Prisma.Client$calendarEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$calendarEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CalendarEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subscriptions<T extends Prisma.Client$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   credentials<T extends Prisma.Client$credentialsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$credentialsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CredentialPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1813,6 +1945,30 @@ export type Client$workItemsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.WorkItemScalarFieldEnum | Prisma.WorkItemScalarFieldEnum[]
+}
+
+/**
+ * Client.calendarEvents
+ */
+export type Client$calendarEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CalendarEvent
+   */
+  select?: Prisma.CalendarEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CalendarEvent
+   */
+  omit?: Prisma.CalendarEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CalendarEventInclude<ExtArgs> | null
+  where?: Prisma.CalendarEventWhereInput
+  orderBy?: Prisma.CalendarEventOrderByWithRelationInput | Prisma.CalendarEventOrderByWithRelationInput[]
+  cursor?: Prisma.CalendarEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CalendarEventScalarFieldEnum | Prisma.CalendarEventScalarFieldEnum[]
 }
 
 /**
