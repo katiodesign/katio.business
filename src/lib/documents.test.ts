@@ -1,8 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { PDFArray, PDFDocument, PDFRawStream, decodePDFRawStream } from "pdf-lib";
-import { renderCommercialPdf } from "./documents";
+import { renderCommercialPdf, commercialDocumentTotals } from "./documents";
+import { documentPreview } from "./document-preview";
 
 describe("documentos comerciales", () => {
+  it("distingue factura, origen, abono personalizado y saldo en el PDF", async () => {
+    const data = documentPreview("INVOICE", { footer: "Pie personalizado", bankAccounts: "Cuenta de ejemplo: 123" });
+    const bytes = await renderCommercialPdf(data);
+    const pdf = await PDFDocument.load(bytes);
+    const content = pdf.getPages().flatMap(page => {
+      const entries = page.node.Contents();
+      return entries instanceof PDFArray ? entries.asArray().map(ref => pdf.context.lookup(ref)) : [pdf.context.lookup(entries)];
+    }).filter((stream): stream is PDFRawStream => stream instanceof PDFRawStream).map(stream => Buffer.from(decodePDFRawStream(stream).decode()).toString("ascii")).join("\n");
+    for (const value of ["FACTURA / CUENTA DE COBRO", "COT-0001", "SALDO PENDIENTE", "500.000", "265.000", "EJEMPLO-001", "Pie personalizado", "Cuenta de ejemplo: 123"]) {
+      expect(content).toContain(Buffer.from(value, "latin1").toString("hex").toUpperCase());
+    }
+    expect(commercialDocumentTotals(data).balance.toFixed(2)).toBe("265000.00");
+  });
   it("muestra el desglose comercial sin multiplicador ni costos internos", async () => {
     const bytes=await renderCommercialPdf({kind:"QUOTE",number:2,issuedAt:new Date("2026-11-11T12:00:00Z"),customer:{name:"Cliente"},template:{},lines:[{name:"Paquete",quantity:"2",unitPrice:"100000",total:"207000",commercialComponents:[{name:"Servicio comercial",quantity:"1"}]}],subtotal:"200000",multiplier:"1.15",discount:"10",discountType:"PERCENT",total:"207000"});
     const pdf=await PDFDocument.load(bytes);
@@ -12,7 +26,9 @@ describe("documentos comerciales", () => {
     expect(content).not.toContain(encoded("Multiplicador"));
     expect(content).not.toContain(encoded("Costo"));
     expect(content).not.toContain(encoded("100.000"));
-    expect(content).toContain(encoded("103.500"));
+    expect(content).toContain(encoded("115.000"));
+    expect(content).toContain(encoded("23.000"));
+    expect(content).toContain(encoded("207.000"));
   });
   it("genera tamaño carta y crea páginas adicionales para textos largos", async () => {
     const bytes = await renderCommercialPdf({

@@ -1,0 +1,66 @@
+.group { margin-bottom: 16px; }
+.group h3 { font-size: .9375rem; margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.row + .row {
+  border-block-start: 1px solid var(--line);
+}
+
+.swatch {
+  flex: 0 0 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.identity {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 9rem;
+}
+
+.identity strong {
+  overflow-wrap: anywhere;
+}
+
+.identity small {
+  color: var(--muted);
+}
+
+.visibility {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.visibility input {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.colorInput {
+  width: 60px;
+  padding: 4px;
+}
+
+.rowError {
+  margin: 0;
+  flex-basis: 100%;
+  color: var(--danger-text);
+}

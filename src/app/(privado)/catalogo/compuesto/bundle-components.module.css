@@ -1,0 +1,11 @@
+.totals {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.totals h2 {
+  margin: 0;
+}

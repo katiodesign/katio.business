@@ -1,3 +1,4 @@
+import WorkPaymentPlan from "@/components/work-payment-plan";
 import MoneyInput from "@/components/money-input";
 import DatePicker from "@/components/date-picker";
 import { PageHeader } from "@/components/app-chrome";
@@ -25,8 +26,8 @@ export default async function NewWork() {
         <div className="form-grid design-fields"><label>Fecha límite<DatePicker name="dueAt" type="date" /></label></div>
       </section>
       <section className="card form-card design-section">
-        <h3>Esquema de pago · fijo 50/50</h3>
-        <div className="form-grid design-fields"><div>Primer hito <span className="badge info">50 %</span></div><div>Segundo hito <span className="badge info">50 %</span></div></div>
+        <h3>Abono inicial y saldo</h3>
+        <WorkPaymentPlan/>
       </section>
     </form>
   </>;

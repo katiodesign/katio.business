@@ -31,7 +31,8 @@ export async function preparePaymentReceipt(file: File) {
   const bytes=Buffer.from(await file.arrayBuffer());
   const mimeType=inspect(file,bytes),storageKey=randomUUID();
   const originalName=path.basename(file.name).replace(/[\r\n"\\/]/g,"_").slice(0,180);
-  await mkdir(storageRoot(),{recursive:true}); await writeFile(attachmentPath(storageKey),bytes,{flag:"wx"});
+  await mkdir(storageRoot(),{recursive:true});
+  await writeFile(attachmentPath(storageKey),bytes,{flag:"wx"});
   return {storageKey,originalName,mimeType,size:bytes.length};
 }
 export async function storeAttachment(entityType: EntityType, entityId: string, file: File) {
@@ -44,8 +45,7 @@ export async function storeAttachment(entityType: EntityType, entityId: string, 
   const exists = await (async()=>{switch(entityType){case "CLIENT":return db.client.count({where:{id:entityId}});case "QUOTE":return db.quote.count({where:{id:entityId,deletedAt:null}});case "INVOICE":return db.invoice.count({where:{id:entityId}});case "WORK":return db.workItem.count({where:{id:entityId}});case "SUBSCRIPTION":return db.subscription.count({where:{id:entityId}});case "EXPENSE":return db.operatingExpense.count({where:{id:entityId}})}})();
   if (!exists) throw new Error("El registro no existe.");
   const storageKey = randomUUID(); const originalName = path.basename(file.name).replace(/[\r\n"\\/]/g,"_").slice(0,180);
-  await mkdir(storageRoot(),{recursive:true});
-  await writeFile(attachmentPath(storageKey),bytes,{flag:"wx"});
+  await mkdir(storageRoot(),{recursive:true}); await writeFile(attachmentPath(storageKey),bytes,{flag:"wx"});
   try { await db.$transaction(async tx=>{const attachment=await tx.attachment.create({data:{entityType,entityId,originalName,storageKey,mimeType,size:bytes.length}});await tx.auditLog.create({data:{userId:actor.id,action:"UPLOAD",entity:"Attachment",entityId:attachment.id,metadata:{entityType,recordId:entityId}}})}); }
   catch(error){await unlink(attachmentPath(storageKey)).catch(()=>{});throw error}
 }

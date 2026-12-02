@@ -1,0 +1,10 @@
+.toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 12px 0 18px; }
+.tabs, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.tabs { padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.tabs a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; color: var(--ink); font-size: .875rem; }
+.tabs a[aria-current="page"] { background: var(--ink); color: var(--surface); }
+.actions :is(a, button) { border-radius: 999px; }
+
+@media (max-width: 600px) {
+  .actions a { padding-inline: 12px; }
+}

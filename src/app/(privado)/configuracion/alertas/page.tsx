@@ -1,5 +1,30 @@
-import {PageHeader} from "@/components/app-chrome";
-import {requirePermission} from "@/lib/access";
-import {getGeneralSettings} from "@/lib/app-settings";
-import {saveAlertPreferences} from "@/lib/settings-actions";
-export default async function Alerts(){await requirePermission("settings.manage");const settings=await getGeneralSettings();return <><PageHeader><div><small>Inicio / Configuración / Alertas</small><h1>Alertas</h1></div></PageHeader><form action={saveAlertPreferences} className="card form-card stack"><h2>Preferencias de alertas</h2><label>Recordatorio de entregas<input type="number" name="workAlertDays" min="0" max="90" defaultValue={settings.workAlertDays} required/><small className="muted">Indica cuántos días antes de la fecha de entrega quieres recibir un aviso sobre tus trabajos pendientes.</small></label><label>Recordatorio de cobros<input type="number" name="subscriptionAlertDays" min="0" max="90" defaultValue={settings.subscriptionAlertDays} required/><small className="muted">Define con cuántos días de anticipación quieres identificar contrataciones próximas a vencer.</small></label><label>Seguimiento de cotizaciones<input type="number" name="quoteAlertDays" min="1" max="90" defaultValue={settings.quoteAlertDays} required/><small className="muted">Establece cuántos días debe permanecer una cotización enviada sin respuesta antes de mostrar un aviso.</small></label><button className="button primary">Guardar preferencias</button></form></>}
+import { PageHeader } from "@/components/app-chrome";
+import AgendaSettingsNav from "@/components/agenda-settings-nav";
+import { requirePermission } from "@/lib/access";
+import { getGeneralSettings } from "@/lib/app-settings";
+import { saveAlertPreferences } from "@/lib/settings-actions";
+
+export default async function Alerts() {
+  const actor = await requirePermission("settings.manage");
+  const settings = await getGeneralSettings();
+  return <>
+    <PageHeader><div><small>Configuración / Alertas</small><h1>Alertas</h1></div></PageHeader>
+    <AgendaSettingsNav current="/configuracion/alertas" roles={actor.roles.map(({ role }) => role)} />
+    <form action={saveAlertPreferences} className="card form-card stack">
+      <h2>Alertas del sistema</h2>
+      <div className="form-grid">
+        <label>Entregas próximas (días de anticipación)
+          <input type="number" name="workAlertDays" min="0" max="90" defaultValue={settings.workAlertDays} required/>
+        </label>
+        <label>Cobros próximos (días de anticipación)
+          <input type="number" name="subscriptionAlertDays" min="0" max="90" defaultValue={settings.subscriptionAlertDays} required/>
+        </label>
+        <label>Cotizaciones enviadas sin respuesta (días)
+          <input type="number" name="quoteAlertDays" min="1" max="90" defaultValue={settings.quoteAlertDays} required/>
+        </label>
+      </div>
+      <p className="muted">Los recordatorios de reuniones y eventos se ajustan desde cada evento en Trabajos.</p>
+      <div className="form-actions"><button className="button primary">Guardar preferencias</button></div>
+    </form>
+  </>;
+}

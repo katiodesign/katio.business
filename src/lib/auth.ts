@@ -18,23 +18,20 @@ export const authOptions: NextAuthOptions = {
       if (!parsed.success) return null;
       const email = parsed.data.email.toLowerCase();
       const key = createHash("sha256").update(email).digest("hex");
-      return db.$transaction(async tx => {
-        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${key}))`;
-        const attempt = await tx.loginAttempt.findUnique({ where: { key } });
-        if (attempt?.lockedUntil && attempt.lockedUntil > new Date()) return null;
-        const user = await tx.user.findUnique({ where: { email } });
-        // La comparación se ejecuta también para cuentas inexistentes.
-        const matches = await compare(parsed.data.password, user?.passwordHash ?? "$2b$12$LQv3c1yqBWVHxkd0LHAkCOYEDkKZ6gPLB.9x/cTXlbSMBGwhb9j9a");
-        if (!user || !user.active || !matches) {
-          const failures = (attempt?.lockedUntil && attempt.lockedUntil <= new Date() ? 0 : attempt?.failures ?? 0) + 1;
-          await tx.loginAttempt.upsert({ where: { key }, create: { key, failures, lockedUntil: failures >= 5 ? new Date(Date.now() + 15 * 60_000) : null }, update: { failures, lockedUntil: failures >= 5 ? new Date(Date.now() + 15 * 60_000) : null } });
-          return null;
-        }
-        await tx.loginAttempt.deleteMany({ where: { key } });
-        await tx.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
-        const session = await tx.authSession.create({ data: { userId: user.id, expiresAt: new Date(Date.now() + (credentials?.remember === "true" ? 30 * 24 : 8) * 60 * 60_000) } });
-        return { id: user.id, name: user.name, email: user.email, sessionVersion: user.sessionVersion, sessionId: session.id };
-      });
+      const attempt = await db.loginAttempt.findUnique({ where: { key } });
+      if (attempt?.lockedUntil && attempt.lockedUntil > new Date()) return null;
+      const user = await db.user.findUnique({ where: { email } });
+      // La comparación se ejecuta también para cuentas inexistentes.
+      const matches = await compare(parsed.data.password, user?.passwordHash ?? "$2b$12$LQv3c1yqBWVHxkd0LHAkCOYEDkKZ6gPLB.9x/cTXlbSMBGwhb9j9a");
+      if (!user || !user.active || !matches) {
+        const failures = (attempt?.lockedUntil && attempt.lockedUntil <= new Date() ? 0 : attempt?.failures ?? 0) + 1;
+        await db.loginAttempt.upsert({ where: { key }, create: { key, failures, lockedUntil: failures >= 5 ? new Date(Date.now() + 15 * 60_000) : null }, update: { failures, lockedUntil: failures >= 5 ? new Date(Date.now() + 15 * 60_000) : null } });
+        return null;
+      }
+      await db.loginAttempt.deleteMany({ where: { key } });
+      await db.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
+      const session = await db.authSession.create({ data: { userId: user.id, expiresAt: new Date(Date.now() + (credentials?.remember === "true" ? 30 * 24 : 8) * 60 * 60_000) } });
+      return { id: user.id, name: user.name, email: user.email, sessionVersion: user.sessionVersion, sessionId: session.id };
     }
   })],
   callbacks: {
@@ -43,4 +40,3 @@ export const authOptions: NextAuthOptions = {
   },
   events: { async signOut({ token }) { if (typeof token?.sessionId === "string") await db.authSession.updateMany({ where: { id: token.sessionId, revokedAt: null }, data: { revokedAt: new Date() } }); } }
 };
-

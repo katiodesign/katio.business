@@ -1,0 +1,53 @@
+.editor { display:grid; gap:8px; }
+.toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:2px;
+  border-radius:12px;
+  background:var(--surface-muted);
+  padding:4px;
+}
+.toolbar button, .toolbar select {
+  border:0;
+  background:transparent;
+  color:inherit;
+}
+.toolbar button {
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border-radius:6px;
+}
+.toolbar select {
+  width:auto;
+  min-height:28px;
+  padding:2px 5px;
+  font-size:12px;
+  border-radius:6px;
+}
+.toolbar button:disabled { opacity:.4; }
+.toolbar button:hover:not(:disabled), .toolbar button[aria-pressed=true] { background:var(--surface); }
+.toolbar button[aria-pressed=true] { color:var(--brand); box-shadow:inset 0 0 0 1px var(--line); }
+.text {
+  min-width:0;
+  min-height:112px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px;
+  font-size:13px;
+  line-height:1.55;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  cursor:text;
+}
+.text:focus { outline:2px solid var(--brand); outline-offset:1px; }
+.text[data-empty=true] { position:relative; }
+.text[data-empty=true]::before { content:"Escribe una nota…"; position:absolute; color:var(--muted); pointer-events:none; }
+.text :is(p, ul, ol, blockquote, h3) { margin:0; }
+.formatted :is(ul, ol) { padding-inline-start:1.5em; }
+.formatted ul { list-style:disc outside; }
+.formatted ol { list-style:decimal outside; }
+.text blockquote { border-inline-start:3px solid var(--line); padding-inline-start:10px; }
+.text a { text-decoration:underline; cursor:pointer; color:var(--brand); }

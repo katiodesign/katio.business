@@ -1,0 +1,23 @@
+.panel { align-self:start; min-width:0; }
+.heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.summary { display:grid; gap:12px; margin:20px 0 0; }
+.summary > div { display:flex; align-items:baseline; justify-content:space-between; gap:16px; }
+.summary dt { color:var(--secondary); }
+.summary dd { margin:0; font-weight:600; text-align:right; }
+.summary .balance { padding-top:12px; border-top:1px solid var(--line); font-size:16px; }
+.balance dt { color:var(--ink); }
+.title { display:flex; align-items:center; gap:6px; min-width:0; }
+.info { position:relative; display:inline-flex; flex-shrink:0; }
+.infoButton { display:grid; place-items:center; width:32px; height:32px; padding:0; border:0; border-radius:50%; background:transparent; color:var(--muted); cursor:help; }
+.infoButton:hover,.infoButton:focus-visible { background:var(--surface-muted); color:var(--text-brand); }
+.tooltip { position:absolute; z-index:30; top:100%; right:0; width:min(300px,calc(100vw - 64px)); padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--secondary); box-shadow:0 6px 24px #0003; font-size:13px; line-height:1.6; visibility:hidden; opacity:0; pointer-events:none; }
+.info:hover .tooltip,.info:focus-within .tooltip { visibility:visible; opacity:1; pointer-events:auto; }
+.tooltip strong { color:var(--ink); font-weight:600; }
+.quoteLink { display:inline-block; margin-top:10px; color:var(--text-brand); font-size:13px; }
+.payments { margin-top:20px; }
+.payment { padding:16px 0; border-top:1px solid var(--line); }
+.payment:last-child { padding-bottom:0; }
+.paymentHeading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; }
+.description,.receipt { margin-top:6px; color:var(--secondary); font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+.receipt { color:var(--muted); font-size:12px; }
+.pending { margin-top:8px; }

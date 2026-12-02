@@ -1,0 +1,36 @@
+.profile { max-width:1000px; }
+.identity { display:flex; align-items:center; gap:16px; margin-bottom:20px; }
+.identity .avatar { width:58px; height:58px; flex:none; font-size:20px; }
+.identity h2 { font-size:23px; line-height:1.25; overflow-wrap:anywhere; }
+.roles { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.roles:empty { display:none; }
+.sections { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+.section { min-width:0; }
+.form { display:grid; gap:14px; margin-top:14px; }
+.form :is(p,dl,fieldset) { margin:0; }
+.form [aria-invalid="true"]:is(input:not([type=radio]),textarea) { border-color:var(--danger-text); }
+.metadata { display:grid; gap:4px; }
+.metadata dt { font-size:13px; font-weight:600; }
+.metadata dd { margin:0; color:var(--muted); overflow-wrap:anywhere; }
+.formActions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+.success { color:var(--success-text); font-size:13px; }
+.themeFieldset { min-width:0; border:0; padding:0; }
+.themeOptions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.themeOption { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; min-height:82px; padding:10px 4px; border:1px solid var(--line); border-radius:12px; color:var(--secondary); cursor:pointer; position:relative; font-size:13px; }
+.themeOption input { position:absolute; width:1px; height:1px; min-height:0; padding:0; opacity:0; }
+.themeOption:hover { background:var(--surface-muted); }
+.themeOption:has(input:checked) { color:var(--text-brand); background:var(--brand-subtle); border-color:var(--brand); }
+.themeOption:has(input:focus-visible), .securitySummary:focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
+.security { grid-column:1/-1; scroll-margin-top:80px; }
+.securitySummary { display:flex; align-items:center; gap:10px; list-style:none; cursor:pointer; }
+.securitySummary::-webkit-details-marker { display:none; }
+.securitySummary > span { flex:1; }
+.securitySummary strong, .securitySummary small { display:block; }
+.securitySummary small { color:var(--muted); margin-top:2px; }
+.security[open] .chevron { transform:rotate(180deg); }
+.security[open] .form { border-top:1px solid var(--line); padding-top:16px; }
+.passwordFields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.passwordFields p { margin-top:5px; font-size:12px; }
+@media(max-width:720px) {
+  .sections, .passwordFields { grid-template-columns:1fr; }
+}

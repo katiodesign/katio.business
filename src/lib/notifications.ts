@@ -22,4 +22,3 @@ export async function syncNotifications(roles:Role[]){
   });
   return alerts;
 }
-export function visibleNotificationPrefixes(roles:Role[]){return [canAccess(roles,"work.read")?"work-":null,canAccess(roles,"subscriptions.read")?"subscription-":null,canAccess(roles,"quotes.read")?"quote-":null].filter(Boolean) as string[]}

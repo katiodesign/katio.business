@@ -1,6 +1,7 @@
 "use server";
 import { catalogPricingInputsSchema } from "@/lib/schemas";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requirePermission } from "@/lib/access";
 import { clientSchema, catalogSchema, quoteSchema } from "@/lib/schemas";
@@ -24,13 +25,55 @@ export async function createCatalogItem(form: FormData) {
   await db.$transaction(async (tx) => { const c = await tx.catalogItem.create({ data: { ...data, ...(pricingInputs || {}), pricingManual:pricingInputs ? form.get("pricingManual")==="on" : true, periodicity: data.contractType === "RECURRING" ? data.periodicity || null : null } }); await tx.auditLog.create({ data: { userId: user.id, action: "CREATE", entity: "CatalogItem", entityId: c.id } }); });
   redirect("/catalogo");
 }
+async function quoteClientId(
+  tx: Prisma.TransactionClient,
+  data: z.infer<typeof quoteSchema>,
+  user: Awaited<ReturnType<typeof requirePermission>>,
+  previousId?: string | null,
+) {
+  const roles = user.roles.map(link => link.role);
+  if (data.clientId) {
+    if (data.clientId === previousId) return previousId;
+    if (!canAccess(roles, "clients.read")) throw new Error("No tienes permiso para seleccionar clientes.");
+    const client = await tx.client.findFirst({ where: { id: data.clientId, archivedAt: null }, select: { id: true } });
+    if (!client) throw new Error("El cliente ya no está disponible.");
+    return client.id;
+  }
+  if (data.createClientProfile !== "yes") return data.clientId === undefined ? previousId ?? null : null;
+
+  if (!canAccess(roles, "clients.create")) throw new Error("No tienes permiso para crear fichas de clientes.");
+  const details = {
+    name: data.customerName, identification: data.identification || null,
+    email: data.email || null, phone: data.phone || null, address: data.address || null,
+  };
+  const select = { id: true, archivedAt: true } as const;
+  let client;
+  let created = true;
+  if (details.identification) {
+    // The unique ID also prevents duplicate clients when two quotes are saved at once.
+    const inserted = await tx.client.createMany({ data: details, skipDuplicates: true });
+    created = inserted.count === 1;
+    client = await tx.client.findUniqueOrThrow({ where: { identification: details.identification }, select });
+    if (!created && !canAccess(roles, "clients.read")) throw new Error("No se pudo crear una ficha con esa identificación.");
+    if (client.archivedAt) throw new Error("Ya existe un cliente archivado con esa identificación. Reactívalo antes de continuar.");
+  } else {
+    client = await tx.client.create({ data: details, select });
+  }
+  if (created) {
+    await tx.auditLog.create({ data: { userId: user.id, action: "CREATE", entity: "Client", entityId: client.id } });
+  }
+  return client.id;
+}
+
+
 export async function createQuote(form: FormData) {
   const user = await requirePermission("quotes.create"); const raw = Object.fromEntries(form); let lines: unknown;
   try { lines = JSON.parse(String(raw.lines ?? "")); } catch { throw new Error("Las líneas de cotización no son válidas."); }
   const data = quoteSchema.parse({ ...raw, lines });
   const amounts = calculateQuote(data.lines, data.multiplier, data.discountType, data.discount);
   if(data.expiresAt && data.expiresAt < (data.issuedAt || bogotaDay(new Date()))) throw new Error("El vencimiento no puede ser anterior a la emisión.");
-  const created=await db.$transaction(async (tx) => { if(data.clientId){if(!canAccess(user.roles.map(r=>r.role),"clients.read"))throw new Error("No tienes permiso para seleccionar clientes.");const client=await tx.client.findFirst({where:{id:data.clientId,archivedAt:null},select:{id:true}});if(!client)throw new Error("El cliente ya no está disponible")} const prepared=await commercialLines(tx,data.lines,canAccess(user.roles.map(r=>r.role),"catalog.read")); const q = await tx.quote.create({ data: { showBreakdown:form.get("showBreakdown")==="yes",clientId:data.clientId||null, customerName: data.customerName, businessName: data.businessName || null, identification: data.identification || null, email: data.email || null, phone: data.phone || null, address: data.address || null, ...(data.issuedAt ? {issuedAt:new Date(`${data.issuedAt}T12:00:00-05:00`)} : {}), expiresAt:data.expiresAt ? new Date(`${data.expiresAt}T12:00:00-05:00`) : null, multiplier: data.multiplier, discountType: data.discountType, discount: data.discount, subtotal: amounts.subtotal.toFixed(2), total: amounts.total.toFixed(2), observations: data.observations, terms: data.terms, lines: { create: prepared } } }); await tx.auditLog.create({ data: { userId: user.id, action: "CREATE", entity: "Quote", entityId: q.id } }); return q.id; });
+  const created=await db.$transaction(async (tx) => { const clientId = await quoteClientId(tx, data, user); const prepared=await commercialLines(tx,data.lines,canAccess(user.roles.map(r=>r.role),"catalog.read")); const q = await tx.quote.create({ data: { showBreakdown:form.get("showBreakdown")==="yes",clientId, customerName: data.customerName, businessName: data.businessName || null, identification: data.identification || null, email: data.email || null, phone: data.phone || null, address: data.address || null, ...(data.issuedAt ? {issuedAt:new Date(`${data.issuedAt}T12:00:00-05:00`)} : {}), expiresAt:data.expiresAt ? new Date(`${data.expiresAt}T12:00:00-05:00`) : null, multiplier: data.multiplier, discountType: data.discountType, discount: data.discount, subtotal: amounts.subtotal.toFixed(2), total: amounts.total.toFixed(2), observations: data.observations, terms: data.terms, lines: { create: prepared } } }); await tx.auditLog.create({ data: { userId: user.id, action: "CREATE", entity: "Quote", entityId: q.id } }); return q.id; });
+  if (data.createClientProfile === "yes") revalidatePath("/clientes");
   redirect(form.get("intent")==="pdf"?`/cotizaciones/${created}?pdf=confirm`:"/cotizaciones");
 }
 
@@ -57,5 +100,5 @@ export async function duplicateQuote(id: string) {
     : `/cotizaciones/${copyId}`);
 }
 
-export async function updateQuote(id:string,form:FormData){const actor=await requirePermission("quotes.update");const validId=z.cuid().parse(id);const raw=Object.fromEntries(form);let lines:unknown;try{lines=JSON.parse(String(raw.lines??""))}catch{throw new Error("Las líneas de cotización no son válidas.")}const data=quoteSchema.parse({...raw,lines});const amounts=calculateQuote(data.lines,data.multiplier,data.discountType,data.discount);if(data.issuedAt&&data.expiresAt&&data.expiresAt<data.issuedAt)throw new Error("El vencimiento no puede ser anterior a la emisión.");await db.$transaction(async tx=>{await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${validId}))`;const original=await tx.quote.findUniqueOrThrow({where:{id:validId},include:{lines:true}});if(original.deletedAt||original.status!=="DRAFT"||original.convertedAt||original.paidAt)throw new Error("Solo se editan borradores activos sin pago ni conversión.");if(data.expiresAt&&data.expiresAt<(data.issuedAt||bogotaDay(original.issuedAt)))throw new Error("El vencimiento no puede ser anterior a la emisión.");if(data.clientId&&data.clientId!==original.clientId){if(!canAccess(actor.roles.map(r=>r.role),"clients.read"))throw new Error("No tienes permiso para seleccionar clientes.");const client=await tx.client.findFirst({where:{id:data.clientId,archivedAt:null},select:{id:true}});if(!client)throw new Error("El cliente ya no está disponible.")}const prepared=await commercialLines(tx,data.lines,canAccess(actor.roles.map(r=>r.role),"catalog.read"),original.lines);if(original.templateSnapshot){await tx.auditLog.create({data:{userId:actor.id,action:"QUOTE_REVISION",entity:"Quote",entityId:validId,metadata:JSON.parse(JSON.stringify({previous:original}))}})}await tx.quoteLine.deleteMany({where:{quoteId:validId}});await tx.quote.update({where:{id:validId},data:{...(original.templateSnapshot?{templateSnapshot:Prisma.DbNull}:{}),...(data.clientId!==undefined&&data.clientId!==original.clientId?{client:data.clientId?{connect:{id:data.clientId}}:{disconnect:true}}:{}),customerName:data.customerName,businessName:data.businessName||null,showBreakdown:form.get("showBreakdown")==="yes",identification:data.identification||null,email:data.email||null,phone:data.phone||null,address:data.address||null,...(data.issuedAt?{issuedAt:new Date(`${data.issuedAt}T12:00:00-05:00`)}:{}),...(data.expiresAt!==undefined?{expiresAt:data.expiresAt?new Date(`${data.expiresAt}T12:00:00-05:00`):null}:{}),multiplier:data.multiplier,discountType:data.discountType,discount:data.discount,subtotal:amounts.subtotal.toFixed(2),total:amounts.total.toFixed(2),observations:data.observations,terms:data.terms,lines:{create:prepared}}});await tx.auditLog.create({data:{userId:actor.id,action:"UPDATE",entity:"Quote",entityId:validId}})});redirect(`/cotizaciones/${validId}${form.get("intent")==="pdf"?"?pdf=confirm":""}`)}
+export async function updateQuote(id:string,form:FormData){const actor=await requirePermission("quotes.update");const validId=z.cuid().parse(id);const raw=Object.fromEntries(form);let lines:unknown;try{lines=JSON.parse(String(raw.lines??""))}catch{throw new Error("Las líneas de cotización no son válidas.")}const data=quoteSchema.parse({...raw,lines});const amounts=calculateQuote(data.lines,data.multiplier,data.discountType,data.discount);if(data.issuedAt&&data.expiresAt&&data.expiresAt<data.issuedAt)throw new Error("El vencimiento no puede ser anterior a la emisión.");await db.$transaction(async tx=>{await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${validId}))`;const original=await tx.quote.findUniqueOrThrow({where:{id:validId},include:{lines:true}});if(original.deletedAt||original.status!=="DRAFT"||original.convertedAt||original.paidAt)throw new Error("Solo se editan borradores activos sin pago ni conversión.");if(data.expiresAt&&data.expiresAt<(data.issuedAt||bogotaDay(original.issuedAt)))throw new Error("El vencimiento no puede ser anterior a la emisión.");const clientId = await quoteClientId(tx, data, actor, original.clientId); const prepared=await commercialLines(tx,data.lines,canAccess(actor.roles.map(r=>r.role),"catalog.read"),original.lines);if(original.templateSnapshot){await tx.auditLog.create({data:{userId:actor.id,action:"QUOTE_REVISION",entity:"Quote",entityId:validId,metadata:JSON.parse(JSON.stringify({previous:original}))}})}await tx.quoteLine.deleteMany({where:{quoteId:validId}});await tx.quote.update({where:{id:validId},data:{...(original.templateSnapshot?{templateSnapshot:Prisma.DbNull}:{}),...(clientId!==original.clientId?{client:clientId?{connect:{id:clientId}}:{disconnect:true}}:{}),customerName:data.customerName,businessName:data.businessName||null,showBreakdown:form.get("showBreakdown")==="yes",identification:data.identification||null,email:data.email||null,phone:data.phone||null,address:data.address||null,...(data.issuedAt?{issuedAt:new Date(`${data.issuedAt}T12:00:00-05:00`)}:{}),...(data.expiresAt!==undefined?{expiresAt:data.expiresAt?new Date(`${data.expiresAt}T12:00:00-05:00`):null}:{}),multiplier:data.multiplier,discountType:data.discountType,discount:data.discount,subtotal:amounts.subtotal.toFixed(2),total:amounts.total.toFixed(2),observations:data.observations,terms:data.terms,lines:{create:prepared}}});await tx.auditLog.create({data:{userId:actor.id,action:"UPDATE",entity:"Quote",entityId:validId}})});if(data.createClientProfile==="yes")revalidatePath("/clientes");redirect(`/cotizaciones/${validId}${form.get("intent")==="pdf"?"?pdf=confirm":""}`)}
 

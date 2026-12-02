@@ -7,11 +7,11 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   await requirePermission("quotes.read");
   const { id } = await params;
   const quote = await db.$transaction(async tx => {
-    const record = await tx.quote.findUnique({ where: { id }, include: { lines: true } });
+    const record = await tx.quote.findUnique({ where: { id }, include: { lines: { orderBy: { id: "asc" } } } });
     if (!record || record.deletedAt) return null;
     if (record.templateSnapshot) return record;
     const template = await tx.documentTemplate.findUnique({ where: { kind: "QUOTE" } });
-    return tx.quote.update({ where: { id }, data: { templateSnapshot: (template?.content || {}) as Record<string, string> }, include: { lines: true } });
+    return tx.quote.update({ where: { id }, data: { templateSnapshot: (template?.content || {}) as Record<string, string> }, include: { lines: { orderBy: { id: "asc" } } } });
   });
   if (!quote) return new Response("No encontrada", { status: 404 });
   const { values } = allocateQuote(quote.lines, quote.multiplier.toString(), quote.discountType as "FIXED" | "PERCENT", quote.discount.toString());

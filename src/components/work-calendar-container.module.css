@@ -1,0 +1,14 @@
+.message,.notice,.error { font-size:13px; margin:0 0 12px; }
+.message { color:var(--muted); }
+.notice { color:var(--ink); }
+.error { color:#c62828; }
+.error button { background:transparent; border:0; color:inherit; text-decoration:underline; cursor:pointer; }
+.dialog { width:min(460px,calc(100vw - 32px)); padding:24px; border:1px solid var(--line); border-radius:16px; background:var(--surface); color:var(--ink); margin:auto; }
+.dialog::backdrop { background:rgba(0,0,0,.45); }
+.dialog h2 { font-size:18px; margin:0 0 12px; }
+.dialog p,.dialog li { font-size:14px; }
+.dialog ul { margin:12px 0 20px; padding-left:20px; }
+.actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; margin-top:20px; }
+.actions button { border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); padding:8px 12px; cursor:pointer; }
+.actions button:last-child { background:#4a72ff; color:white; border-color:#4a72ff; }
+.actions button:disabled { opacity:.6; cursor:wait; }

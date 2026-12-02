@@ -1,0 +1,53 @@
+.editor, .fields, .card, .week { display: grid; gap: 16px; min-width: 0; }
+.fields { border: 0; margin: 0; padding: 0; }
+.card h2 { font-size: 1.125rem; margin: 0; }
+.card p { margin: 0; }
+.card { justify-items: start; }
+.sectionHeading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; width:100%; gap:12px; }
+.formatToggle { display:flex; flex-direction:row; align-items:center; gap:8px; white-space:nowrap; }
+.formatToggle input { appearance:none; width:40px; min-height:24px; height:24px; margin:0; padding:0; border:1px solid var(--line); border-radius:999px; background:var(--surface-muted); cursor:pointer; }
+.formatToggle input::before { content:""; display:block; width:18px; height:18px; margin:2px; border-radius:50%; background:var(--secondary); }
+.formatToggle input:checked { background:var(--brand); border-color:var(--brand); }
+.formatToggle input:checked::before { transform:translateX(16px); background:white; }
+.timeLabel { display:flex; flex-direction:column; gap:6px; flex:1 1 12rem; min-width:0; font-size:12px; font-weight:500; }
+.timeInput { display:grid; grid-template-columns:minmax(100px,1fr) minmax(90px,.6fr); gap:8px; align-items:center; }
+.timeInput select { padding:8px 18px 8px 8px; min-width:0; background-position:right 4px center; background-size:12px; }
+.week { width: 100%; gap: 10px; }
+.day, .exception {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+}
+.exception { width: 100%; }
+.day legend, .exception legend { padding-inline: 5px; font-weight: 600; font-size: .875rem; }
+.toggle { display: flex; flex-direction: row; align-items: center; gap: 8px; width: fit-content; }
+.toggle input {
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--brand);
+}
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+}
+.grid label { flex: 1 1 8rem; min-width: 0; max-width: 18rem; }
+.day .grid, .day > button, .exception > :is(.day, button) { margin-top: 12px; }
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer p { margin: 0; }
+
+@media (min-width: 1200px) {
+  .fields { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+}

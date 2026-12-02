@@ -56,6 +56,13 @@ model User {
   theme          String     @default("system")
   passwordResets PasswordReset[]
   sessions       AuthSession[]
+  workAssignments WorkAssignment[]
+  workCollaboratorPayments WorkCollaboratorPayment[]
+  workHistory WorkHistory[]
+  completedWorks WorkItem[] @relation("WorkCompletedBy")
+  calendarPreferences CalendarPreference[]
+  calendarUserPreference CalendarUserPreference?
+  workAvailability WorkAvailability?
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
 }
@@ -127,6 +134,7 @@ model Client {
   archivedAt    DateTime?
   quotes        Quote[]
   workItems     WorkItem[]
+  calendarEvents CalendarEvent[]
   subscriptions Subscription[]
   credentials   Credential[]
   createdAt     DateTime       @default(now())
@@ -258,6 +266,132 @@ model WorkItem {
   startedAt   DateTime   @default(now())
   dueAt       DateTime?
   milestones  PaymentMilestone[]
+  calendarId  String?
+  calendar    Calendar? @relation(fields: [calendarId], references: [id], onDelete: Restrict)
+  color       String?
+  notesHtml   String @default("")
+  completedAt DateTime?
+  completedById String?
+  completedBy User? @relation("WorkCompletedBy", fields: [completedById], references: [id], onDelete: SetNull)
+  previousStatus WorkStatus?
+  blocks WorkBlock[]
+  checklist WorkChecklistItem[]
+  assignments WorkAssignment[]
+  collaboratorPayments WorkCollaboratorPayment[]
+  history WorkHistory[]
+}
+
+model Calendar {
+  id String @id @default(cuid())
+  systemKey String? @unique
+  name String
+  color String
+  works WorkItem[]
+  events CalendarEvent[]
+  preferences CalendarPreference[]
+  createdAt DateTime @default(now())
+}
+
+model WorkBlock {
+  id String @id @default(cuid())
+  workItemId String
+  workItem WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+  startAt DateTime
+  endAt DateTime
+  allDay Boolean @default(false)
+  @@index([startAt, endAt])
+  @@index([workItemId])
+}
+
+model WorkChecklistItem {
+  id String @id @default(cuid())
+  workItemId String
+  workItem WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+  text String
+  completed Boolean @default(false)
+  position Int
+  @@index([workItemId, position])
+}
+
+model WorkAssignment {
+  workItemId String
+  userId String
+  workItem WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([workItemId, userId])
+  @@index([userId])
+}
+
+model WorkCollaboratorPayment {
+  id         String   @id @db.Uuid
+  workItemId String
+  workItem   WorkItem @relation(fields: [workItemId], references: [id], onDelete: Restrict)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  amount     Decimal  @db.Decimal(18, 2)
+  paidAt     DateTime
+  method     String
+  createdAt  DateTime @default(now())
+
+  @@index([workItemId, paidAt])
+  @@index([userId])
+}
+
+model WorkHistory {
+  id String @id @default(cuid())
+  workItemId String
+  workItem WorkItem @relation(fields: [workItemId], references: [id], onDelete: Cascade)
+  userId String?
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action String
+  createdAt DateTime @default(now())
+  @@index([workItemId, createdAt])
+}
+
+model CalendarPreference {
+  userId String
+  calendarId String
+  visible Boolean @default(true)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  calendar Calendar @relation(fields: [calendarId], references: [id], onDelete: Cascade)
+  @@id([userId, calendarId])
+}
+
+model CalendarUserPreference {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  view String @default("week")
+  filters Json @default("{}")
+  showCompleted Boolean @default(true)
+  sidebarCollapsed Boolean @default(false)
+}
+
+model WorkAvailability {
+  userId String @id
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weekly Json @default("{}")
+  exceptions Json @default("[]")
+}
+
+model CalendarEvent {
+  id String @id @default(cuid())
+  calendarId String
+  calendar Calendar @relation(fields: [calendarId], references: [id], onDelete: Restrict)
+  title String
+  description String @default("")
+  kind String
+  startAt DateTime
+  endAt DateTime
+  allDay Boolean @default(false)
+  color String?
+  clientId String?
+  client Client? @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  location String?
+  meetingUrl String?
+  recurrence Json?
+  createdAt DateTime @default(now())
+  @@index([startAt, endAt])
+  @@index([calendarId])
 }
 
 model PaymentMilestone {

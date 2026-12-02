@@ -1,52 +1,132 @@
 "use server";
-import {redirect} from "next/navigation";
-import {z} from "zod";
-import {db} from "@/lib/db";
-import {requirePermission} from "@/lib/access";
-import {importRowSchema,readCatalogFile,type ImportRow} from "@/lib/catalog-transfer";
 
-export type PreviewState={rows:ImportRow[];errors:{row:number;message:string}[];create:number;update:number;duplicate:number;message:string;kinds?:Record<string,"create"|"update">};
-async function authorized(){const actor=await requirePermission("catalog.create");await requirePermission("catalog.update");await requirePermission("finance.read");return actor}
-export async function previewCatalogImport(_previous:PreviewState,form:FormData):Promise<PreviewState>{
-  await authorized();const file=form.get("file");if(!(file instanceof File)||!file.size)return {rows:[],errors:[],create:0,update:0,duplicate:0,message:"Selecciona un archivo."};
-  try{
-    const {rows,errors}=await readCatalogFile(file);const current=await db.catalogItem.findMany({select:{id:true,name:true,category:true,isBundle:true}});
-    let create=0,update=0,duplicate=0;const accepted:ImportRow[]=[];const seenIds=new Set<string>(),seenNames=new Set<string>();
-    for(const [index,row] of rows.entries()){
-      const nameKey=`${row.name.toLowerCase()}|${row.category.toLowerCase()}`;const existing=row.id?current.find(c=>c.id===row.id):null;
-      if((row.id&&seenIds.has(row.id))||seenNames.has(nameKey)||(!existing&&current.some(c=>`${c.name.toLowerCase()}|${c.category.toLowerCase()}`===nameKey))){duplicate++;errors.push({row:index+2,message:"Duplicado por identificador o nombre y categoría."});continue}
-      if(row.id)seenIds.add(row.id);seenNames.add(nameKey);if(existing)update++;else create++;accepted.push(row);
-    }
-    const validComponents=new Set([...current.filter(item=>!item.isBundle&&!accepted.some(row=>row.id===item.id&&row.isBundle)).map(item=>item.id),...accepted.filter(item=>!item.isBundle&&item.id).map(item=>item.id)]);
-    const validRows=accepted.filter(row=>{if(row.components.every(component=>validComponents.has(component.id)&&component.id!==row.id))return true;errors.push({row:rows.indexOf(row)+2,message:"Un componente no existe o es un compuesto."});if(row.id&&current.some(item=>item.id===row.id))update--;else create--;return false});
-    return {rows:validRows,errors,create,update,duplicate,kinds:Object.fromEntries(validRows.map((row,index)=>[String(index),row.id&&current.some(item=>item.id===row.id)?"update":"create"])),message:"Vista previa lista. Confirma para aplicar los cambios."};
-  }catch(error){return {rows:[],errors:[],create:0,update:0,duplicate:0,message:error instanceof Error?error.message:"Archivo inválido."}}
+import { refreshCatalogPricesInTransaction } from "@/lib/catalog-refresh";
+import { pricingSettingsSchema } from "@/lib/pricing";
+import { getMonthlyPricingExpenses } from "@/lib/pricing-expenses";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { requirePermission } from "@/lib/access";
+import { importRowSchema, readCatalogFile } from "@/lib/catalog-transfer";
+import { catalogImportFields, importCatalogInclude, isIdenticalCatalogItem, planCatalogImport } from "@/lib/catalog-import-plan";
+
+const previewRow = z.object({
+  data: importRowSchema,
+  target: z.object({ id: z.cuid(), updatedAt: z.iso.datetime() }).nullable(),
+  kind: z.enum(["create", "replace", "identical"]),
+});
+export type PreviewState = {
+  rows: z.infer<typeof previewRow>[];
+  errors: { row: number; message: string }[];
+  message: string;
+  revision?: string;
+};
+
+async function authorized() {
+  const actor = await requirePermission("catalog.create");
+  await requirePermission("catalog.update");
+  await requirePermission("finance.read");
+  return actor;
 }
-export async function confirmCatalogImport(form:FormData){
-  const actor=await authorized();const serialized=String(form.get("rows")||"");if(serialized.length>1_000_000)throw new Error("Importación demasiado grande.");
-  const parsed=JSON.parse(serialized) as unknown;if(!Array.isArray(parsed)||parsed.length>500)throw new Error("Filas inválidas.");
-  const indexes=form.getAll("selected").map(value=>z.coerce.number().int().nonnegative().parse(value));
-  if(!indexes.length||new Set(indexes).size!==indexes.length||indexes.some(index=>index>=parsed.length))throw new Error("Selecciona las filas válidas que deseas importar.");
-  const rows=indexes.map(index=>importRowSchema.parse(parsed[index]));
-  const ids=rows.map(row=>row.id).filter(Boolean),names=rows.map(row=>`${row.name.toLowerCase()}|${row.category.toLowerCase()}`);if(new Set(ids).size!==ids.length||new Set(names).size!==names.length)throw new Error("Hay elementos repetidos en el archivo.");
-  await db.$transaction(async tx=>{
-    const resolvedIds:string[]=[];
-    for(const row of rows){
-      const id=row.id,data=row;const existing=id?await tx.catalogItem.findUnique({where:{id}}):null;
-      const sameName=await tx.catalogItem.findFirst({where:{name:{equals:data.name,mode:"insensitive"},category:{equals:data.category,mode:"insensitive"},...(existing?{id:{not:existing.id}}:{})}});
-      if(sameName)throw new Error(`Ya existe ${data.name} en ${data.category}.`);
-      const payload={name:data.name,description:data.description,category:data.category,contractType:data.contractType,periodicity:data.contractType==="RECURRING"?data.periodicity||null:null,price:data.price,internalCost:data.internalCost,active:data.active,isBundle:data.isBundle,pricingHours:data.pricingHours||null,pricingDirectCost:data.pricingDirectCost||null,pricingManual:data.pricingManual,bundleFactor:data.bundleFactor};
-      const item=existing?await tx.catalogItem.update({where:{id},data:payload}):await tx.catalogItem.create({data:{...payload,...(id?{id}:{})}});
-      resolvedIds.push(item.id);
+
+export async function previewCatalogImport(_previous: PreviewState, form: FormData): Promise<PreviewState> {
+  await authorized();
+  const file = form.get("file");
+  if (!(file instanceof File) || !file.size) return { rows: [], errors: [], message: "Selecciona un archivo." };
+
+  try {
+    const { rows, rowNumbers, errors } = await readCatalogFile(file);
+    const current = await db.catalogItem.findMany({ include: importCatalogInclude });
+    const setting = pricingSettingsSchema.safeParse((await db.appSetting.findUnique({where:{key:"PRICING"}}))?.value);
+    const settings = setting.success ? {...setting.data,monthlyExpenses:await getMonthlyPricingExpenses()} : undefined;
+    const plan = planCatalogImport(rows, current, settings);
+    const aliases = new Map(plan.flatMap(({ row, target, error }) => !error && row.id && target ? [[row.id, target.id] as const] : []));
+    const resolve = (id: string) => aliases.get(id) ?? id;
+    const components = new Set(current.filter(item => !item.isBundle).map(item => item.id));
+    for (const { row, target, error } of plan) {
+      if (!error && !row.isBundle && (target || row.id)) components.add(target?.id ?? row.id);
     }
-    for(const [index,row] of rows.entries()){
-      const bundleId=resolvedIds[index];await tx.catalogBundleComponent.deleteMany({where:{bundleId}});
-      if(!row.isBundle)continue;
-      const components=await tx.catalogItem.findMany({where:{id:{in:row.components.map(c=>c.id)},isBundle:false}});
-      if(components.length!==row.components.length||row.components.some(c=>c.id===bundleId))throw new Error(`Componentes inválidos para ${row.name}.`);
-      await tx.catalogBundleComponent.createMany({data:row.components.map(c=>({bundleId,componentId:c.id,quantity:c.quantity}))});
+    const accepted: PreviewState["rows"] = [];
+    for (const [index, { row, target, error }] of plan.entries()) {
+      const componentIds = row.components.map(component => resolve(component.id));
+      if (error || new Set(componentIds).size !== componentIds.length || componentIds.some(id => !components.has(id) || id === (target?.id ?? row.id))) {
+        errors.push({ row: rowNumbers[index], message: error ?? "Revisa los componentes. Deben existir, ser individuales y aparecer una sola vez." });
+        continue;
+      }
+      accepted.push({
+        data: row,
+        target: target ? { id: target.id, updatedAt: target.updatedAt.toISOString() } : null,
+        kind: !target ? "create" : isIdenticalCatalogItem(row, target, resolve) ? "identical" : "replace",
+      });
     }
-    await tx.auditLog.create({data:{userId:actor.id,action:"IMPORT",entity:"CatalogItem",metadata:{rows:rows.length}}});
-  },{timeout:30000});
+    return { rows: accepted, errors: errors.sort((a, b) => a.row - b.row), message: "Revisa las filas antes de confirmar la importación.", revision: crypto.randomUUID() };
+  } catch (error) {
+    return { rows: [], errors: [], message: error instanceof Error ? error.message : "Archivo inválido." };
+  }
+}
+
+class ImportConflict extends Error {}
+
+export async function confirmCatalogImport(_previous: string, form: FormData): Promise<string> {
+  const actor = await authorized();
+  const serialized = String(form.get("rows") || "");
+  if (serialized.length > 1_000_000) return "La importación es demasiado grande.";
+  let raw: unknown;
+  try { raw = JSON.parse(serialized); } catch { return "Vuelve a cargar el archivo para generar la vista previa."; }
+  const parsed = z.array(previewRow).max(500).safeParse(raw);
+  const selected = z.array(z.coerce.number().int().nonnegative()).max(500).safeParse(form.getAll("selected"));
+  if (!parsed.success || !selected.success || !selected.data.length || new Set(selected.data).size !== selected.data.length
+    || selected.data.some(index => index >= parsed.data.length)) return "Selecciona las filas válidas que deseas importar.";
+  const replacements = new Set(form.getAll("replace").map(String));
+
+  try {
+    await db.$transaction(async tx => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('catalog-pricing-refresh'))`;
+      const current = await tx.catalogItem.findMany({ include: importCatalogInclude });
+      const plan = planCatalogImport(parsed.data.map(entry => entry.data), current);
+      const aliases = new Map(plan.flatMap(({ row, target, error }) => !error && row.id && target ? [[row.id, target.id] as const] : []));
+      const resolve = (id: string) => aliases.get(id) ?? id;
+      const changes = [];
+      for (const index of selected.data) {
+        const { row, target, error } = plan[index];
+        const expected = parsed.data[index].target;
+        if (error) throw new ImportConflict(error);
+        if ((target?.id ?? null) !== (expected?.id ?? null) || (target && target.updatedAt.toISOString() !== expected?.updatedAt)) {
+          throw new ImportConflict(`El catálogo cambió para «${row.name}». Genera una nueva vista previa.`);
+        }
+        if (target && isIdenticalCatalogItem(row, target, resolve)) continue;
+        if (target && !replacements.has(String(index))) throw new ImportConflict(`Elige «Reemplazar» para actualizar «${row.name}».`);
+        const data = catalogImportFields(row);
+        const item = target ? await tx.catalogItem.update({ where: { id: target.id }, data })
+          : await tx.catalogItem.create({ data: { ...data, ...(row.id ? { id: row.id } : {}) } });
+        changes.push({ item, row, replaced: !!target });
+      }
+      for (const { item, row } of changes) {
+        await tx.catalogBundleComponent.deleteMany({ where: { bundleId: item.id } });
+        if (!row.isBundle) continue;
+        const parts = row.components.map(component => ({ bundleId: item.id, componentId: resolve(component.id), quantity: component.quantity }));
+        const ids = parts.map(part => part.componentId);
+        const count = await tx.catalogItem.count({ where: { id: { in: ids }, isBundle: false } });
+        if (count !== parts.length || ids.includes(item.id)) {
+          throw new ImportConflict(`Componentes inválidos para «${row.name}». Selecciona también los componentes nuevos que necesita.`);
+        }
+        await tx.catalogBundleComponent.createMany({ data: parts });
+      }
+      const affectedBundle = await tx.catalogBundleComponent.findFirst({
+        where: { componentId: { in: changes.filter(({ row }) => row.isBundle).map(({ item }) => item.id) } },
+        select: { component: { select: { name: true } }, bundle: { select: { name: true } } },
+      });
+      if (affectedBundle) {
+        throw new ImportConflict(`«${affectedBundle.component.name}» es un componente de «${affectedBundle.bundle.name}» y debe seguir siendo individual.`);
+      }
+      await refreshCatalogPricesInTransaction(tx);
+      if (changes.length) await tx.auditLog.create({ data: {
+        userId: actor.id, action: "IMPORT", entity: "CatalogItem",
+        metadata: { rows: changes.length, replaced: changes.filter(change => change.replaced).length },
+      } });
+    }, { isolationLevel: "Serializable", timeout: 30000 });
+  } catch (error) {
+    return error instanceof ImportConflict ? error.message : "No se pudo aplicar la importación. Revisa el archivo y vuelve a generar la vista previa.";
+  }
   redirect("/catalogo");
 }

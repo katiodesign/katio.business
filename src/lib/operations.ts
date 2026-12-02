@@ -1,14 +1,19 @@
 import { splitPayment } from "./money";
+import Decimal from "decimal.js";
 
 export type WorkStatus = "PENDING" | "IN_PROGRESS" | "SENT_TO_CLIENT" | "IN_CORRECTION" | "APPROVED" | "FINISHED";
 export function applyMilestone(workStatus: WorkStatus, milestone: 1 | 2, alreadyPaid: boolean, firstPaid: boolean) {
   if (alreadyPaid) throw new Error("El hito ya está registrado.");
   if (milestone === 2 && !firstPaid) throw new Error("Registra primero el pago inicial.");
-  return { workStatus: milestone === 1 && workStatus === "PENDING" ? "IN_PROGRESS" as const : workStatus, paymentStatus: milestone === 2 ? "COMPLETED" as const : "PARTIAL" as const };
+  return { workStatus, paymentStatus: milestone === 2 ? "COMPLETED" as const : "PARTIAL" as const };
 }
-export function milestonesFor(total: string, contractType: "ONE_TIME" | "RECURRING") {
+export function milestonesFor(total: string, contractType: "ONE_TIME" | "RECURRING", initialAmount?: string) {
   if (contractType === "RECURRING") return [];
-  const { first, second } = splitPayment(total);
+  const { first, second } = initialAmount === undefined ? splitPayment(total) : (() => {
+    const first = new Decimal(initialAmount);
+    if (!first.isFinite() || first.lte(0) || first.gt(total)) throw new Error("El pago inicial debe ser mayor que cero y no superar el valor del trabajo.");
+    return { first, second: new Decimal(total).minus(first) };
+  })();
   return [{ sequence: 1, amount: first.toFixed(2) }, { sequence: 2, amount: second.toFixed(2) }];
 }
 

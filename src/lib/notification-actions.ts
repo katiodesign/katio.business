@@ -1,26 +1,53 @@
 "use server";
-import {redirect} from "next/navigation";
-import {z} from "zod";
-import {db} from "@/lib/db";
-import {requirePermission} from "@/lib/access";
-import {visibleNotificationPrefixes,syncNotifications} from "@/lib/notifications";
-import { requireUser } from "@/lib/access";
+
+import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-export async function readAlerts(ids:string[]) {
-  const actor=await requireUser(),prefixes=visibleNotificationPrefixes(actor.roles.map(r=>r.role));
-  const parsed=z.array(z.cuid()).max(100).parse(ids);
-  if(!prefixes.length)return;
-  const rows=await db.notification.findMany({where:{id:{in:parsed},resolvedAt:null,OR:prefixes.map(prefix=>({dedupeKey:{startsWith:prefix}}))},select:{id:true}});
-  await db.notificationRead.createMany({data:rows.map(row=>({userId:actor.id,notificationId:row.id})),skipDuplicates:true});
-  revalidatePath("/","layout");
+import { z } from "zod";
+import { db } from "@/lib/db";
+import { requirePermission, requireUser } from "@/lib/access";
+import { eventReminderPrefix } from "@/lib/calendar-event-notification";
+import { eventNotificationTargets, visibleNotifications } from "@/lib/notification-visibility";
+import { syncNotifications } from "@/lib/notifications";
+import type { NavigationRole } from "@/lib/navigation";
+
+async function getVisibleItems(ids: string[], userId: string, roles: NavigationRole[]) {
+  const where = visibleNotifications(roles, userId);
+  if (!where.OR.length) return [];
+  const rows = await db.notification.findMany({ where: { ...where, id: { in: ids } }, select: { id: true, dedupeKey: true } });
+  const eventTargets = await eventNotificationTargets(rows, userId);
+  return rows.flatMap(row => {
+    const target = eventTargets.get(row.dedupeKey);
+    if (row.dedupeKey.startsWith(eventReminderPrefix(userId)) && !target) return [];
+    return [{ ...row, eventHref: target?.href }];
+  });
 }
-export async function markNotificationRead(id:string){const actor=await requirePermission("dashboard.read");const item=await db.notification.findUniqueOrThrow({where:{id:z.cuid().parse(id)}});if(item.resolvedAt||!visibleNotificationPrefixes(actor.roles.map(r=>r.role)).some(prefix=>item.dedupeKey.startsWith(prefix)))throw new Error("No tienes acceso a esta alerta.");await db.notificationRead.upsert({where:{userId_notificationId:{userId:actor.id,notificationId:item.id}},create:{userId:actor.id,notificationId:item.id},update:{}});redirect("/notificaciones")}
-export async function openNotification(id:string){
- const actor=await requirePermission("dashboard.read"),roles=actor.roles.map(r=>r.role);
- const item=await db.notification.findUniqueOrThrow({where:{id:z.cuid().parse(id)}});
- if(item.resolvedAt||!visibleNotificationPrefixes(roles).some(prefix=>item.dedupeKey.startsWith(prefix)))throw new Error("No tienes acceso a esta alerta.");
- const alerts=await syncNotifications(roles),target=alerts.find(alert=>alert.dedupeKey===item.dedupeKey)?.href;
- if(!target)redirect("/notificaciones");
- await db.notificationRead.upsert({where:{userId_notificationId:{userId:actor.id,notificationId:item.id}},create:{userId:actor.id,notificationId:item.id},update:{}});
- redirect(target);
+
+async function saveReads(ids: string[], userId: string) {
+  if (ids.length) await db.notificationRead.createMany({ data: ids.map(notificationId => ({ userId, notificationId })), skipDuplicates: true });
+}
+
+export async function readAlerts(ids: string[]) {
+  const actor = await requireUser();
+  const items = await getVisibleItems(z.array(z.cuid()).max(100).parse(ids), actor.id, actor.roles.map(role => role.role));
+  await saveReads(items.map(item => item.id), actor.id);
+  revalidatePath("/", "layout");
+}
+
+export async function markNotificationRead(id: string) {
+  const actor = await requirePermission("dashboard.read");
+  const [item] = await getVisibleItems([z.cuid().parse(id)], actor.id, actor.roles.map(role => role.role));
+  if (!item) throw new Error("No tienes acceso a esta alerta.");
+  await saveReads([item.id], actor.id);
+  redirect("/notificaciones");
+}
+
+export async function openNotification(id: string) {
+  const actor = await requirePermission("dashboard.read");
+  const roles = actor.roles.map(item => item.role);
+  const [item] = await getVisibleItems([z.cuid().parse(id)], actor.id, roles);
+  if (!item) throw new Error("No tienes acceso a esta alerta.");
+  const target = item.eventHref ?? (await syncNotifications(roles)).find(alert => alert.dedupeKey === item.dedupeKey)?.href;
+  if (!target) redirect("/notificaciones");
+  await saveReads([item.id], actor.id);
+  redirect(target);
 }

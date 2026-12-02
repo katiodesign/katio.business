@@ -33,7 +33,7 @@ export default async function Dashboard({searchParams}:{searchParams:Promise<{mo
  const quoteLines=sourceIds.length?await db.quoteLine.findMany({where:{id:{in:sourceIds}},select:{id:true}}):[];
  const linked=new Set(quoteLines.map(l=>l.id));
  let income=payments.reduce((sum,p)=>sum.plus(p.amount.toString()),new Decimal(0));
- for(const p of milestones)if(p.sequence===2||!linked.has(p.workItem.sourceLineId))income=income.plus(p.amount.toString());
+ for(const p of milestones)if(p.sequence>1||!linked.has(p.workItem.sourceLineId))income=income.plus(p.amount.toString());
  for(const event of renewals){const d=event.data as Record<string,string>|null;if(d?.paidAt){const paid=new Date(`${d.paidAt}T12:00:00-05:00`);if(paid>=start&&paid<end)income=income.plus(d.amount||0)}}
  const expense=expenses.reduce((sum,e)=>sum.plus(monthlyEquivalent(e.amount.toString(),e.periodicity)),new Decimal(0));
  const unpaid=finance?await db.paymentMilestone.findMany({where:{paidAt:null},select:{amount:true}}):[];

@@ -30,3 +30,20 @@ export function nextPeriod(start: Date, periodicity: "MONTHLY" | "QUARTERLY" | "
   result.setUTCDate(Math.min(day, new Date(Date.UTC(result.getUTCFullYear(), result.getUTCMonth() + 1, 0)).getUTCDate()));
   return result;
 }
+
+/** Recurring periods are paid in full; distribute the work deposit without losing cents. */
+export function allocateInitialPayment(values: Decimal[], lines: PricedLine[], custom?: string) {
+  const total = values.reduce((sum, value) => sum.plus(value), new Decimal(0));
+  const recurring = values.reduce((sum, value, i) => sum.plus(lines[i].contractType === "RECURRING" ? value : 0), new Decimal(0));
+  if (custom === undefined) return values.map((value, i) => lines[i].contractType === "RECURRING" ? value : splitPayment(value).first);
+  const amount = new Decimal(custom);
+  if (!amount.isFinite() || amount.lte(0) || amount.gt(total) || amount.lt(recurring)) throw new Error("El abono debe ser mayor que cero, cubrir los servicios recurrentes y no superar el total.");
+  const workTotal = total.minus(recurring), deposit = amount.minus(recurring);
+  let cumulative = new Decimal(0), assigned = new Decimal(0);
+  return values.map((value, i) => {
+    if (lines[i].contractType === "RECURRING") return value;
+    cumulative = cumulative.plus(value);
+    const next = workTotal.isZero() ? new Decimal(0) : deposit.mul(cumulative).div(workTotal).toDecimalPlaces(2);
+    const result = next.minus(assigned); assigned = next; return result;
+  });
+}
