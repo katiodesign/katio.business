@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import ExcelJS from "exceljs";
-import { validateXlsx } from "./validate-xlsx";
+import { readCatalogFile } from "./catalog-transfer";
 
 const mocks = vi.hoisted(() => ({ hash: vi.fn(), find: vi.fn(), consume: vi.fn(), update: vi.fn(), lock: vi.fn() }));
 vi.mock("bcryptjs", () => ({ hash: mocks.hash }));
@@ -11,8 +11,9 @@ vi.mock("@/lib/db", () => ({ db: {
     passwordReset: { findUnique: mocks.find, updateMany: mocks.consume },
     user: { update: mocks.update }, authSession: { updateMany: vi.fn() }, auditLog: { create: vi.fn() },
   }),
-  catalogItem: { findMany: async () => [{ id: "test", name: "=1+1", description: "+SUM(1)", category: "@test", contractType: "ONE_TIME", price: 1, internalCost: 0, active: true, isBundle: false, components: [] }] },
+  catalogItem: { findMany: async () => [{ id: "test", name: "=1+1", description: "+SUM(1)", category: "@test", contractType: "ONE_TIME", price: 1, internalCost: 0, active: true, isBundle: false, components: [], pricingHours: null, pricingDirectCost: null, pricingManual: true, bundleFactor: 1 }] },
 } }));
+vi.mock("@/lib/catalog-refresh", () => ({ refreshCatalogPrices: vi.fn() }));
 vi.mock("@/lib/access", () => ({ requirePermission: vi.fn() }));
 import { resetPassword } from "./recovery-actions";
 import { GET } from "@/app/api/catalogo/exportar/route";
@@ -40,6 +41,6 @@ describe("controles de seguridad", () => {
     book.addWorksheet("test").addRow(["x".repeat(20_000_001)]);
     const bytes = Buffer.from(await book.xlsx.writeBuffer());
     expect(bytes.length).toBeLessThan(2_000_000);
-    await expect(validateXlsx(bytes)).rejects.toThrow(/límites|20 MB/);
+    await expect(readCatalogFile(new File([new Uint8Array(bytes)], "catalogo.xlsx"))).rejects.toThrow(/límites|20 MB/);
   });
 });

@@ -20,6 +20,7 @@ export const settingsGroups: { name: string; links: readonly SettingsLink[] }[] 
   ] },
   { name: "Administración", links: [
     { name: "Usuarios y permisos", href: "/configuracion/usuarios", permission: "users.manage" },
+    { name: "Correo electrónico", href: "/configuracion/correo", permission: "settings.manage" },
     { name: "Respaldos", href: "/configuracion/respaldos", permission: "backups.manage" },
     { name: "Auditoría", href: "/configuracion/auditoria", permission: "audit.read" },
   ] },
@@ -36,7 +37,7 @@ export function canOpenNavigationLink(roles: NavigationRole[], link: NavigationL
 export const navigation: { name: string; href: string; permission: PermissionKey; icon: string; sub: NavigationLink[] }[] = [
   {name:"Inicio",href:"/inicio",permission:"dashboard.read",icon:"home-imgIcon1.svg",sub:[{name:"Resumen",href:"/inicio"},{name:"Pendientes",href:"/inicio#pendientes"},{name:"Actividad reciente",href:"/inicio#actividad"}]},
   {name:"Cotizaciones",href:"/cotizaciones",permission:"quotes.read",icon:"home-imgIcon2.svg",sub:[{name:"Listado",href:"/cotizaciones"},{name:"Nueva cotización",href:"/cotizaciones/nueva",permission:"quotes.create"}]},
-  {name:"Facturación",href:"/facturacion",permission:"invoices.read",icon:"home-imgIcon3.svg",sub:[{name:"Facturas",href:"/facturacion"},{name:"Pagos pendientes",href:"/facturacion?payment=PENDING"}]},
+  {name:"Facturación",href:"/facturacion",permission:"invoices.read",icon:"home-imgIcon3.svg",sub:[{name:"Facturas",href:"/facturacion"},{name:"Pagos pendientes",href:"/facturacion?payment=pending"}]},
   {name:"Trabajos",href:"/trabajos",permission:"work.read",icon:"home-imgIcon4.svg",sub:[{name:"Calendario",href:"/trabajos"},{name:"Listado",href:"/trabajos/listado"},{name:"Pendientes",href:"/trabajos/listado?status=PENDING"},{name:"Terminados",href:"/trabajos/listado?status=FINISHED"}]},
   {name:"Contratos",href:"/contrataciones",permission:"subscriptions.read",icon:"home-imgIcon6.svg",sub:[{name:"Listado",href:"/contrataciones"},{name:"Nueva contratación",href:"/contrataciones/nueva",permission:"subscriptions.update"}]},
   {name:"Clientes",href:"/clientes",permission:"clients.read",icon:"home-imgIcon5.svg",sub:[{name:"Listado",href:"/clientes"},{name:"Nuevo cliente",href:"/clientes/nuevo",permission:"clients.create"}]},

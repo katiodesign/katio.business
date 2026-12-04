@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { Bell, Menu } from "lucide-react";
@@ -12,10 +12,28 @@ import { readAlerts } from "@/lib/notification-actions";
 import type { AlertView } from "@/lib/notification-view";
 type ChromeData={name:string;email:string;roles:NavigationRole[];theme:string;alerts:AlertView[]};
 const ChromeContext=createContext<ChromeData|null>(null);
+const sidebarStorageKey = "katio.sidebarCollapsed";
+const sidebarChangeEvent = "katio-sidebar-change";
+
+function subscribeSidebar(change: () => void) {
+  window.addEventListener("storage", change);
+  window.addEventListener(sidebarChangeEvent, change);
+  return () => {
+    window.removeEventListener("storage", change);
+    window.removeEventListener(sidebarChangeEvent, change);
+  };
+}
+
+function readSidebar() {
+  return localStorage.getItem(sidebarStorageKey) === "true";
+}
+
 export function AppChrome({children,...data}:ChromeData&{children:React.ReactNode}) {
-  const [sidebarCollapsed,setSidebarCollapsed]=useState(false);
-  useEffect(()=>{setSidebarCollapsed(localStorage.getItem("katio.sidebarCollapsed")==="true")},[]);
-  function toggleSidebar(){setSidebarCollapsed(current=>{const next=!current;localStorage.setItem("katio.sidebarCollapsed",String(next));return next})}
+  const sidebarCollapsed = useSyncExternalStore(subscribeSidebar, readSidebar, () => false);
+  function toggleSidebar() {
+    localStorage.setItem(sidebarStorageKey, String(!readSidebar()));
+    window.dispatchEvent(new Event(sidebarChangeEvent));
+  }
   useEffect(()=>{const media=matchMedia("(prefers-color-scheme: dark)");const apply=()=>document.documentElement.dataset.theme=data.theme==="system"?(media.matches?"dark":"light"):data.theme;apply();media.addEventListener("change",apply);return()=>media.removeEventListener("change",apply)},[data.theme]);
   return <ChromeContext.Provider value={data}><div className="app-shell"><Sidebar name={data.name} roles={data.roles} collapsed={sidebarCollapsed} onToggle={toggleSidebar}/><main className="workspace" id="main-content">{children}</main></div></ChromeContext.Provider>;
 }

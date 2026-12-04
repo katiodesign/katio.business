@@ -1,3 +1,4 @@
+import { normalizeSearchParams, type SearchParams } from "@/lib/search-params";
 import { PageHeader } from "@/components/app-chrome";
 import Link from "next/link";
 import { Clock3 } from "lucide-react";
@@ -5,8 +6,8 @@ import { requirePermission } from "@/lib/access";
 import { date } from "@/lib/format";
 import { notificationView } from "@/lib/notification-view";
 import { markNotificationRead,openNotification,readAlerts } from "@/lib/notification-actions";
-export default async function Notifications({searchParams}:{searchParams:Promise<{filter?:string}>}) {
- const actor=await requirePermission("dashboard.read"),roles=actor.roles.map(r=>r.role),params=await searchParams;
+export default async function Notifications({searchParams}:{searchParams: Promise<SearchParams>}) {
+ const actor=await requirePermission("dashboard.read"),roles=actor.roles.map(r=>r.role),params=normalizeSearchParams(await searchParams);
  const chips=[{id:"all",name:"Todas"},{id:"unread",name:"Sin leer"},{id:"Vencimientos",name:"Vencimientos"},{id:"Pagos",name:"Pagos"},{id:"Renovaciones",name:"Renovaciones"},{id:"Recordatorios",name:"Recordatorios"}];
  const alerts=await notificationView(actor.id,roles),filter=chips.find(chip=>chip.id===params.filter)?.id??"all";
  const items=alerts.filter(a=>filter==="all"||filter==="unread"&&!a.read||a.category===filter);

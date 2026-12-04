@@ -34,7 +34,8 @@ function BlockText({ block }: { block: WorkNoteBlock }) {
   let position = 0;
   let runIndex = 0;
   let runEnd = runs[0].length;
-  return noteLinkParts(block.text).map(({ text, href }, index) => {
+  const elements: ReactNode[] = [];
+  for (const [index, { text, href }] of noteLinkParts(block.text).entries()) {
     const end = position + text.length;
     const pieces = [];
     let explicitLink = false;
@@ -46,9 +47,10 @@ function BlockText({ block }: { block: WorkNoteBlock }) {
       position = pieceEnd;
       if (position === runEnd && runIndex + 1 < runs.length) runEnd += runs[++runIndex].length;
     }
-    return href && !explicitLink ? <a key={index} href={href} data-note-autolink="" target="_blank" rel="noopener noreferrer">{pieces}</a>
-      : <Fragment key={index}>{pieces}</Fragment>;
-  });
+    elements.push(href && !explicitLink ? <a key={index} href={href} data-note-autolink="" target="_blank" rel="noopener noreferrer">{pieces}</a>
+      : <Fragment key={index}>{pieces}</Fragment>);
+  }
+  return elements;
 }
 
 export function WorkNoteContent({ document }: { document: WorkNoteDocument }) {

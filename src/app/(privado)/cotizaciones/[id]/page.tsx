@@ -1,3 +1,4 @@
+import { normalizeSearchParams, type SearchParams } from "@/lib/search-params";
 import QuoteConversionFields, { QuoteDeadlineFields } from "@/components/quote-conversion-fields";
 import styles from "./quote-detail.module.css";
 import DatePicker from "@/components/date-picker";
@@ -17,9 +18,9 @@ import ActionDialog from "@/components/action-dialog";
 import DuplicateQuoteButton from "@/components/duplicate-quote-button";
 
 const names = { DRAFT: "Borrador", SENT: "Enviada", ACCEPTED: "Aceptada", REJECTED: "Rechazada", EXPIRED: "Vencida" };
-export default async function QuoteDetail({ params,searchParams }: { params: Promise<{ id: string }>;searchParams:Promise<{pdf?:string}> }) {
+export default async function QuoteDetail({ params,searchParams }: { params: Promise<{ id: string }>;searchParams: Promise<SearchParams> }) {
   const actor = await requirePermission("quotes.read");
-  const { id } = await params; const query=await searchParams;
+  const { id } = await params; const query=normalizeSearchParams(await searchParams);
   const quote = await db.quote.findUnique({ where: { id }, include: { lines: { orderBy: { id: "asc" } }, payment: true, invoice: true } });
   if (!quote || quote.deletedAt) notFound();
   const amounts = allocateQuote(quote.lines, quote.multiplier.toString(), quote.discountType as "FIXED" | "PERCENT", quote.discount.toString());

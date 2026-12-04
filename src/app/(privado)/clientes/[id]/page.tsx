@@ -1,3 +1,4 @@
+import { normalizeSearchParams, type SearchParams } from "@/lib/search-params";
 import {workPaymentSummary} from "@/lib/work-payment-summary";
 import styles from "./client-services.module.css";
 import {BriefcaseBusiness, Repeat2, ArrowRight, KeyRound} from "lucide-react";
@@ -14,8 +15,8 @@ import { updateClient,archiveClient } from "@/lib/client-actions";
 import ActionDialog from "@/components/action-dialog";
 import CredentialActions from "@/components/credential-actions";
 const workStates:Record<string,string>={PENDING:"Pendiente",IN_PROGRESS:"En proceso",SENT_TO_CLIENT:"Enviado al cliente",IN_CORRECTION:"En corrección",APPROVED:"Aprobado",FINISHED:"Terminado"};
-export default async function ClientDetail({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{tab?:string}>}){
- const actor=await requirePermission("clients.read"),{id}=await params,query=await searchParams,roles=actor.roles.map(r=>r.role);
+export default async function ClientDetail({params,searchParams}:{params:Promise<{id:string}>;searchParams: Promise<SearchParams>}){
+ const actor=await requirePermission("clients.read"),{id}=await params,query=normalizeSearchParams(await searchParams),roles=actor.roles.map(r=>r.role);
  const client=await db.client.findUnique({where:{id},include:{subscriptions:{orderBy:{nextDueAt:"asc"}},workItems:{include:{milestones:true},orderBy:{startedAt:"desc"}},credentials:true}});
  if(!client||client.archivedAt)notFound();
  const edit=canAccess(roles,"clients.update"),subscriptions=canAccess(roles,"subscriptions.read"),work=canAccess(roles,"work.read"),credentials=canAccess(roles,"credentials.read"),finance=canAccess(roles,"finance.read");

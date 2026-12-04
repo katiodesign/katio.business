@@ -1,6 +1,7 @@
 import ExcelJS from "exceljs";
 import { z } from "zod";
 import { Readable } from "node:stream";
+import { validateXlsx } from "@/lib/validate-xlsx";
 
 export const columns = ["id","name","description","category","contractType","periodicity","price","internalCost","active","isBundle","components","pricingHours","pricingDirectCost","pricingManual","bundleFactor"] as const;
 type ExportItem = { id:string; name:string; description:string; category:string; contractType:string; periodicity:string|null; price:{toString():string}; internalCost:{toString():string}; active:boolean; isBundle:boolean; components:{componentId:string;quantity:{toString():string}}[]; pricingHours:{toString():string}|null; pricingDirectCost:{toString():string}|null; pricingManual:boolean; bundleFactor:{toString():string} };
@@ -24,7 +25,10 @@ export async function readCatalogFile(file: File) {
   if (extension!=="csv"&&extension!=="xlsx") throw new Error("Usa un archivo CSV o XLSX.");
   const buffer = Buffer.from(await file.arrayBuffer());
   const workbook = new ExcelJS.Workbook();
-  if (extension==="xlsx") await workbook.xlsx.load(buffer as never);
+  if (extension==="xlsx") {
+    await validateXlsx(buffer);
+    await workbook.xlsx.load(buffer as never);
+  }
   else await workbook.csv.read(Readable.from([buffer]));
   const sheet=workbook.worksheets[0]; if(!sheet)throw new Error("El archivo está vacío.");
   const header=columns.map((_,i)=>String(sheet.getRow(1).getCell(i+1).text).trim());

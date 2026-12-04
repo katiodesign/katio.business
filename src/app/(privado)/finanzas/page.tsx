@@ -1,3 +1,4 @@
+import { normalizeSearchParams, type SearchParams } from "@/lib/search-params";
 import DatePicker from "@/components/date-picker";
 import { PageHeader } from "@/components/app-chrome";
 import Link from "next/link";
@@ -9,8 +10,8 @@ import {canAccess} from "@/lib/permissions";
 import {cop,date} from "@/lib/format";
 
 type Movement={id:string;document:string;customer:string;detail:string;amount:Decimal;paidAt:Date|null;method:string;receipt:string;href:string;dueAt:Date|null};
-export default async function Finance({searchParams}:{searchParams:Promise<{tab?:string;q?:string;from?:string;to?:string}>}){
-  const actor=await requirePermission("finance.read");const query=await searchParams;const tab=["resumen","pagos","historial","metodos"].includes(query.tab||"")?query.tab||"resumen":"resumen";
+export default async function Finance({searchParams}:{searchParams: Promise<SearchParams>}){
+  const actor=await requirePermission("finance.read");const query=normalizeSearchParams(await searchParams);const tab=["resumen","pagos","historial","metodos"].includes(query.tab||"")?query.tab||"resumen":"resumen";
   const [quotes,milestones,subscriptions,methods]=await Promise.all([
     db.quotePayment.findMany({include:{quote:{include:{invoice:true,lines:true}}},orderBy:{paidAt:"desc"},take:500}),
     db.paymentMilestone.findMany({include:{workItem:true},orderBy:{paidAt:"desc"},take:500}),

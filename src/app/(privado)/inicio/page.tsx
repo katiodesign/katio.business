@@ -1,3 +1,4 @@
+import { normalizeSearchParams, type SearchParams } from "@/lib/search-params";
 import {getGeneralSettings} from "@/lib/app-settings";
 import {statusColor} from "@/lib/status-color";
 import DismissibleNotice from "@/components/dismissible-notice";
@@ -13,8 +14,8 @@ import { monthlyEquivalent } from "@/lib/money";
 import { workUrgency, bogotaDay } from "@/lib/operations";
 import { cop, date } from "@/lib/format";
 const labels={PENDING:"Pendiente",IN_PROGRESS:"En diseño",SENT_TO_CLIENT:"Enviado al cliente",IN_CORRECTION:"En corrección",APPROVED:"Aprobado",FINISHED:"Terminado"};
-export default async function Dashboard({searchParams}:{searchParams:Promise<{month?:string;filter?:string}>}) {
- const actor=await requirePermission("dashboard.read"),roles=actor.roles.map(r=>r.role),params=await searchParams,now=new Date();
+export default async function Dashboard({searchParams}:{searchParams: Promise<SearchParams>}) {
+ const actor=await requirePermission("dashboard.read"),roles=actor.roles.map(r=>r.role),params=normalizeSearchParams(await searchParams),now=new Date();
  const month=/^\d{4}-(0[1-9]|1[0-2])$/.test(params.month||"")?params.month!:bogotaDay(now).slice(0,7);
  const start=new Date(`${month}-01T00:00:00-05:00`),end=new Date(start);end.setUTCMonth(end.getUTCMonth()+1);
  const finance=canAccess(roles,"finance.read");

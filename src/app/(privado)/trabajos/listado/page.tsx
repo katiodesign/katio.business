@@ -1,6 +1,6 @@
+import type { SearchParams } from "@/lib/search-params";
 import WorkList from "../work-list";
 
-type Params = {q?:string;status?:string;filter?:string;page?:string;from?:string;to?:string;payment?:string};
-export default function WorksListPage({searchParams}: {searchParams: Promise<Params>}) {
+export default function WorksListPage({searchParams}: {searchParams: Promise<SearchParams>}) {
   return <WorkList searchParams={searchParams} base="/trabajos/listado"/>;
 }

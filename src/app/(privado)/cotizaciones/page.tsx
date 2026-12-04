@@ -1,3 +1,4 @@
+import { normalizeSearchParams, type SearchParams } from "@/lib/search-params";
 import RowActions from "@/components/row-actions";
 import { PageHeader } from "@/components/app-chrome";
 import Link from "next/link";
@@ -14,12 +15,11 @@ import DeleteQuoteButton from "@/components/delete-quote-button";
 import type { QuoteStatus } from "@/generated/prisma/client";
 
 const labels = { DRAFT: "Borrador", SENT: "Enviada", ACCEPTED: "Aceptada", REJECTED: "Rechazada", EXPIRED: "Vencida" };
-export default async function Quotes({ searchParams }: { searchParams: Promise<{ q?: string; status?: string; page?: string; number?: string; from?: string; to?: string }> }) {
+export default async function Quotes({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const actor = await requirePermission("quotes.read");
-  const params = await searchParams;
+  const params = normalizeSearchParams(await searchParams);
   const q = (params.q || "").slice(0, 100);
-  const status = params.status && params.status in labels ? params.status as QuoteStatus : undefined;
-  const page = pageNumber(params.page);
+  const status = params.status && Object.hasOwn(labels, params.status) ? params.status as QuoteStatus : undefined;
   const roles = actor.roles.map(role => role.role);
   const canCreate = canAccess(roles, "quotes.create"), canDelete = canAccess(roles, "quotes.delete");
   const numberQuery = /^(?:COT-?)?0*(\d+)$/i.exec(q.trim());
@@ -27,14 +27,15 @@ export default async function Quotes({ searchParams }: { searchParams: Promise<{
   const numberFilter=/^(?:COT-?)?0*(\d+)$/i.exec(params.number?.trim()||"");
   const validNumber=numberFilter && Number.isSafeInteger(Number(numberFilter[1])) && Number(numberFilter[1])<=2147483647 ? Number(numberFilter[1]) : undefined;
   const where = { deletedAt: null, ...(params.number ? {number:validNumber??-1}:{}), ...(range?{issuedAt:range}:{}), ...(status ? { status } : {}), ...(q ? { OR: [{ customerName: { contains: q, mode: "insensitive" as const } }, { identification: { contains: q, mode: "insensitive" as const } }, ...(numberQuery && Number.isSafeInteger(Number(numberQuery[1])) && Number(numberQuery[1]) <= 2147483647 ? [{ number: Number(numberQuery[1]) }] : [])] } : {}) };
-  const [rows, total, statusCounts] = await Promise.all([
-    db.quote.findMany({ where, include: {
-      invoice: { select: { id: true } },
-      lines: { where: { contractType: "ONE_TIME" }, select: { id: true } },
-    }, orderBy: { createdAt: "desc" }, skip: (page - 1) * PAGE_SIZE, take: PAGE_SIZE }),
+  const [total, statusCounts] = await Promise.all([
     db.quote.count({ where }),
     db.quote.groupBy({ by: ["status"], where: { ...where, status: undefined }, _count: { _all: true } }),
   ]);
+  const page = pageNumber(params.page, total);
+  const rows = await db.quote.findMany({ where, include: {
+      invoice: { select: { id: true } },
+      lines: { where: { contractType: "ONE_TIME" }, select: { id: true } },
+    }, orderBy: { createdAt: "desc" }, skip: (page - 1) * PAGE_SIZE, take: PAGE_SIZE });
   const candidateLineIds = rows.filter(row => row.status === "ACCEPTED" && !row.convertedAt && !row.paidAt)
     .flatMap(row => row.lines.map(line => line.id));
   const linkedLineIds = new Set(candidateLineIds.length ? (await db.workItem.findMany({

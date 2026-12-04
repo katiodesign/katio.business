@@ -1,3 +1,4 @@
+import { normalizeSearchParams, type SearchParams } from "@/lib/search-params";
 import { z } from "zod";
 import CalendarEventForm from "@/components/calendar-event-form";
 import { createCalendarEvent, cancelCalendarEventForm } from "@/lib/calendar-event-actions";
@@ -8,10 +9,10 @@ import { getCalendarCatalog, isFinancialCalendar } from "@/lib/calendar-manageme
 import type { CalendarEventInput } from "@/lib/calendar-event-input";
 import { PageHeader } from "@/components/app-chrome";
 
-export default async function NewEventPage({searchParams}: {searchParams: Promise<{inicio?: string; fin?: string}>}) {
+export default async function NewEventPage({searchParams}: {searchParams: Promise<SearchParams>}) {
   await requirePermission("work.read");
   const actor = await requirePermission("work.update");
-  const {inicio, fin} = await searchParams;
+  const {inicio, fin} = normalizeSearchParams(await searchParams);
   const slot = z.object({startAt: z.iso.datetime(), endAt: z.iso.datetime()}).safeParse({startAt: inicio, endAt: fin});
   const initialSlot = slot.success && Date.parse(slot.data.endAt) > Date.parse(slot.data.startAt) ? slot.data : undefined;
   const canSelectClient = canAccess(actor.roles.map(r => r.role), "clients.read");
